@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Offline checks of tools/sync.py's change detection and state file.
+"""Offline checks of tools/sync.py: change detection, the state file, the
+archive step and the rollback.
 
-No network: the probe itself runs in the scheduled workflow.
+No network: downloads and the run itself are stubbed; the probe runs in the
+scheduled workflow.
 
     python3 tests/test_sync.py
 """
@@ -9,7 +11,9 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +44,7 @@ for cid in ids:
           f"{cid}: upstream.json and build_report.json describe the same records")
     check(s.get("rows") == report[cid]["rows"], f"{cid}: same row count in both state files")
 want_docs = {f"iso-{d['iso']}" for d in hazel.DATABASES} | {
+    f"iso-codes-{d['iso']}" for d in hazel.DATABASES} | {
     f"descriptor-{k}" for k in sync.DESCRIPTOR_KEYS}
 check(set(state["documents"]) == want_docs, "every ISO record and descriptor is tracked")
 
@@ -53,6 +58,124 @@ new = copy.deepcopy(docs)
 new["iso-G02151"]["sha256"] = "0" * 64
 check(sync.compare_documents(docs, new) == ([], ["iso-G02151"]),
       "a changed ISO record is a metadata change")
+
+new = copy.deepcopy(docs)
+new["iso-codes-G02151"]["sha256"] = "0" * 64
+check(sync.compare_documents(docs, new) == (["iso-codes-G02151"], []),
+      "a changed code list inside an ISO record is reported for review")
+check(sync.decoding(["iso-codes-G02151"]) == ["tsunami-runups"],
+      "the ISO code lists of G02151 relabel the runups")
+check(sync.decoding(["descriptor-effect/damage"]) == ids,
+      "the damage descriptor relabels every database")
+check(sync.decoding(["iso-codes-G10147"]) == [], "an ISO record no list quotes relabels nothing")
+
+XML = """<gmi:MI_Metadata xmlns:gmi="http://www.isotc211.org/2005/gmi"
+  xmlns:gco="http://www.isotc211.org/2005/gco"><gmi:MI_RangeElementDescription>
+  <gmi:name><gco:CharacterString>First Motion</gco:CharacterString></gmi:name>
+  <gmi:rangeElement><gco:Record><gco:CharacterString>R = Rise</gco:CharacterString></gco:Record>
+  </gmi:rangeElement>{more}</gmi:MI_RangeElementDescription>
+  <gmi:dateStamp>{date}</gmi:dateStamp></gmi:MI_Metadata>"""
+FALL = ("<gmi:rangeElement><gco:Record><gco:CharacterString>F = Fall</gco:CharacterString>"
+        "</gco:Record></gmi:rangeElement>")
+a = sync.iso_code_lists(XML.format(more=FALL, date="2025").encode())
+check(a == [["First Motion", ["R = Rise", "F = Fall"]]], "ISO code lists are read with their name")
+check(sync.digest(a) == sync.digest(sync.iso_code_lists(XML.format(more=FALL, date="2026").encode())),
+      "an ISO edit outside the code lists leaves their hash alone")
+check(sync.digest(a) != sync.digest(sync.iso_code_lists(XML.format(more="", date="2025").encode())),
+      "a removed code changes the code-list hash")
+try:
+    sync.iso_code_lists(b"<gmi:MI_Metadata")
+    check(False, "a cut-short ISO record raises ValueError, so fetch.get retries it")
+except ValueError:
+    check(True, "a cut-short ISO record raises ValueError, so fetch.get retries it")
+
+labels = " ".join(v for cl in sync.CODE_LISTS if cl["source"].startswith("help:")
+                  for v in cl["codes"].values())
+check(sync.help_labels_missing(labels.upper()) == [], "help labels are matched without case")
+missing = sync.help_labels_missing(labels.replace("Status unknown", "Unknown status"))
+check(missing == ["help:tsunami -1: Status unknown"], "a reworded help label is reported")
+
+# archive_current, with the catalog and the bucket replaced by a temp dir.
+tmp = Path(tempfile.mkdtemp())
+try:
+    real = (sync.CATALOG, sync.download, sync.build_data.table_hash, sync.build_data.connect)
+    cid = "earthquakes"
+    (tmp / "catalog" / cid).mkdir(parents=True)
+    want = "1220" + "a" * 64
+    (tmp / "catalog" / cid / "collection.json").write_text(
+        json.dumps({"assets": {"data": {"file:checksum": want}}}))
+    sync.CATALOG = tmp / "catalog"
+    sync.build_data.connect = lambda mem: None
+    served = {}
+
+    def fake_download(url, dest):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(url)
+        return served.get(url.rsplit("/", 1)[-1])
+    sync.download = fake_download
+    sync.build_data.table_hash = lambda con, p: "rebuilt" if p.name == "new.parquet" else (
+        "rebuilt" if served.get("rows") == "rebuilt" else "old")
+    stage, rebuilt = tmp / "stage", tmp / "new.parquet"
+
+    served = {f"{cid}.parquet": want}
+    got = sync.archive_current(cid, "L", stage, rebuilt)
+    check(got == stage / cid / "versions" / "L.parquet", "a checksum match is archived")
+    served = {f"{cid}.parquet": "1220" + "b" * 64, "rows": "rebuilt", "L.parquet": want}
+    check(sync.archive_current(cid, "L", stage, rebuilt).exists(),
+          "a bucket already serving the rebuilt rows resumes from the uploaded archive")
+    for name, srv in (("an unexpected object", {f"{cid}.parquet": "1220" + "c" * 64}),
+                      ("a resume with a wrong archive", {f"{cid}.parquet": "1220" + "b" * 64,
+                                                         "rows": "rebuilt", "L.parquet": None})):
+        served = srv
+        try:
+            sync.archive_current(cid, "L", stage, rebuilt)
+            check(False, f"{name} in the bucket stops the run")
+        except SystemExit:
+            check(True, f"{name} in the bucket stops the run")
+finally:
+    sync.CATALOG, sync.download, sync.build_data.table_hash, sync.build_data.connect = real
+    shutil.rmtree(tmp, ignore_errors=True)
+
+# The rollback: a run that fails part-way restores every file it may write.
+before = {p: p.read_bytes() for p in sync.generated_files() + [sync.REPORT, sync.UPSTREAM]
+          if p.exists()}
+real_run, real_docs, real_bundle, real_fetch = (sync.run, sync.documents, sync.app_bundle,
+                                                sync.fetch.fetch_database)
+
+
+def failing_run(*a, **k):
+    for p in before:
+        p.write_bytes(b"half-written")
+    (sync.CATALOG / "earthquakes" / "styles" / "stray.json").write_text("{}")
+    raise RuntimeError("stop part-way")
+
+
+wtmp = Path(tempfile.mkdtemp())
+try:
+    sync.run = failing_run
+    sync.documents = lambda: state["documents"]
+    sync.app_bundle = lambda: ("bundle", labels)
+    sync.fetch.fetch_database = lambda db: [{"id": 1}]
+    argv, sys.argv = sys.argv, ["sync.py", "--work", str(wtmp), "--only", "earthquakes"]
+    try:
+        sync.main()
+        check(False, "a failed run raises")
+    except RuntimeError:
+        pass
+    finally:
+        sys.argv = argv
+    check(all(p.read_bytes() == b for p, b in before.items()),
+          "a failed run restores the state files and the generated catalog byte for byte")
+    stray = sync.CATALOG / "earthquakes" / "styles" / "stray.json"
+    check(stray.exists(), "the rollback deletes only files it knows it generates")
+    stray.unlink(missing_ok=True)
+finally:
+    for p, b in before.items():
+        if p.read_bytes() != b:
+            p.write_bytes(b)
+    sync.run, sync.documents, sync.app_bundle, sync.fetch.fetch_database = (
+        real_run, real_docs, real_bundle, real_fetch)
+    shutil.rmtree(wtmp, ignore_errors=True)
 
 check(sync.version_label("2026-12-25T03:00:00Z") == "2026-12-25T030000Z",
       "archive labels keep the time of day and drop colons")

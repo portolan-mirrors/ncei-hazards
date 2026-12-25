@@ -564,7 +564,10 @@ def main() -> int:
                         f"from NCEI's [HazEL API]({hazel.HAZEL}) each month. A US Government "
                         "work with unrestricted access; cite each database by its DOI. Start "
                         "with the [agent guide](AGENTS.md)."),
-        "updated": newest,
+        # The last sync that published anything, including an ISO-only
+        # refresh that leaves every collection's data date alone, so
+        # tools/check_sync.py sees a bucket that is ahead of git.
+        "updated": max(newest, up.get("checked") or newest),
         "links": [
             link("root", "./catalog.json", "application/json", ROOT_TITLE),
             link("self", f"{hazel.PUBLIC}/catalog.json", "application/json", ROOT_TITLE),

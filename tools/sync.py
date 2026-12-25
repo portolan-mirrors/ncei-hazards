@@ -8,15 +8,25 @@ descriptors this catalog quotes. NCEI updates the databases "upon the
 availability of new" data, so the workflow runs monthly.
 
     python3 tools/sync.py --work ../ncei-hazards-work [--force] [--dry-run] [--only ID,ID]
+                          [--accept-codes]
 
 1. Fetch the records of every database (tools/fetch.py, with its count
    guards) and hash them independently of key and record order. Compare each
    hash with tools/upstream.json. Equal hash: the database is unchanged and
    nothing of it is rebuilt or uploaded.
-2. Hash the ISO records and descriptors. A changed descriptor means NCEI
-   changed a code list this catalog decodes: the run fails (exit 2) so the
-   report job opens an issue, and a person updates tools/hazel.py. A changed
-   ISO record only needs new file:size and file:checksum (changed=metadata).
+2. Check the code lists. Three sources, each fetched with fetch.py's backoff:
+   the API descriptors (hashed), the code lists inside each ISO record (its
+   MI_RangeElementDescription blocks, hashed apart from the rest of the
+   record), and the field help of the HazEL app (every label tools/hazel.py
+   quotes from it must still occur in the app's script bundle, ignoring
+   case; the bundle itself changes with every deploy, so it is not hashed).
+   A difference means NCEI changed a code list this catalog decodes: the run
+   fails (exit 2) so the report job opens an issue. A person updates
+   tools/hazel.py and reruns with --accept-codes, which records the new
+   hashes and rebuilds every database that decodes a changed list, so its
+   labels follow. Any other change to an ISO record only needs new
+   file:size and file:checksum (changed=metadata). New code values are
+   caught by the build guards instead.
 3. For each changed database: build it (tools/build_data.py --only, whose
    guards stop on an unknown field, an unknown code, or a style class that no
    longer occurs), download the GeoParquet the bucket serves, check it against
@@ -44,11 +54,13 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -62,9 +74,14 @@ UPSTREAM = ROOT / "tools" / "upstream.json"
 REPORT = ROOT / "tools" / "build_report.json"
 CATALOG = ROOT / "catalog"
 
-# The code lists tools/hazel.py quotes from the API. A change needs review.
-DESCRIPTOR_KEYS = sorted({cl["source"] for db in hazel.DATABASES for cl in db["codes"].values()
+CODE_LISTS = [cl for db in hazel.DATABASES for cl in db["codes"].values()]
+# The code lists tools/hazel.py quotes from the API descriptors.
+DESCRIPTOR_KEYS = sorted({cl["source"] for cl in CODE_LISTS
                           if not cl["source"].startswith(("iso:", "help:"))})
+# The HazEL app; its index names the script bundle that holds the field help.
+APP = "https://www.ngdc.noaa.gov/hazel/view/"
+GMI = "{http://www.isotc211.org/2005/gmi}"
+GCO = "{http://www.isotc211.org/2005/gco}"
 
 
 def now() -> str:
@@ -72,33 +89,87 @@ def now() -> str:
 
 
 def http_bytes(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": hazel.USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+    """GET with the same backoff as the record pager."""
+    return fetch.get(url, timeout=120)
+
+
+def digest(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
+
+
+def iso_code_lists(xml: bytes) -> list:
+    """Every MI_RangeElementDescription of an ISO record: name and code lines."""
+    try:
+        tree = ET.fromstring(xml)
+    except ET.ParseError as exc:
+        raise ValueError(f"ISO record does not parse: {exc}") from exc
+    out = []
+    for el in tree.iter(f"{GMI}MI_RangeElementDescription"):
+        name = el.findtext(f"{GMI}name/{GCO}CharacterString") or ""
+        codes = [(r.findtext(f"{GCO}CharacterString") or "").strip()
+                 for r in el.iter(f"{GCO}Record")]
+        out.append([name.strip(), codes])
+    return out
+
+
+def help_labels_missing(bundle: str) -> list[str]:
+    """The labels tools/hazel.py quotes from the HazEL field help that the
+    app's script bundle no longer contains (compared without case)."""
+    text = bundle.casefold()
+    return sorted({f"{cl['source']} {code}: {label}" for cl in CODE_LISTS
+                   if cl["source"].startswith("help:")
+                   for code, label in cl["codes"].items() if label.casefold() not in text})
+
+
+def app_bundle() -> tuple[str, str]:
+    index = http_bytes(APP).decode("utf-8", "replace")
+    m = re.search(r'src="(/hazel/static/js/main\.[0-9a-f]+\.js)"', index)
+    if not m:
+        raise SystemExit(f"{APP} names no main.<hash>.js bundle; update tools/sync.py")
+    url = "https://www.ngdc.noaa.gov" + m.group(1)
+    return url, http_bytes(url).decode("utf-8", "replace")
 
 
 def documents() -> dict:
     out = {}
     for iso in sorted({db["iso"] for db in hazel.DATABASES}):
         url = hazel.ISO.format(iso)
-        body = http_bytes(url)
-        out[f"iso-{iso}"] = {"url": url, "content_length": len(body),
-                             "sha256": hashlib.sha256(body).hexdigest()}
+        body = fetch.get(url, iso_parsed, timeout=120)
+        raw, lists = body
+        out[f"iso-{iso}"] = {"url": url, "content_length": len(raw),
+                             "sha256": hashlib.sha256(raw).hexdigest()}
+        out[f"iso-codes-{iso}"] = {"url": url, "lists": len(lists), "sha256": digest(lists)}
     for key in DESCRIPTOR_KEYS:
         url = hazel.DESCRIPTORS.format(key)
-        body = http_bytes(url)
         # The descriptor's items, so paging fields cannot move the hash.
-        items = json.loads(body)["items"]
-        out[f"descriptor-{key}"] = {"url": url, "sha256": hashlib.sha256(
-            json.dumps(items, sort_keys=True).encode()).hexdigest()}
+        items = fetch.get_json(url)["items"]
+        out[f"descriptor-{key}"] = {"url": url, "sha256": digest(items)}
     return out
 
 
+def iso_parsed(raw: bytes) -> tuple[bytes, list]:
+    """Parse inside the retry loop, so a cut-short record is fetched again."""
+    return raw, iso_code_lists(raw)
+
+
 def compare_documents(old: dict, new: dict) -> tuple[list[str], list[str]]:
-    """(changed descriptors, changed ISO records)."""
+    """(changed code lists, changed ISO records). A code list is a descriptor
+    or the code lists of an ISO record; the ISO record proper is the rest."""
     changed = [k for k in new if old.get(k, {}).get("sha256") != new[k]["sha256"]]
-    return ([k for k in changed if k.startswith("descriptor-")],
-            [k for k in changed if k.startswith("iso-")])
+    codes = [k for k in changed if k.startswith(("descriptor-", "iso-codes-"))]
+    return codes, [k for k in changed if k not in codes]
+
+
+def decoding(changed_keys: list[str]) -> list[str]:
+    """The databases that decode a code list whose document changed."""
+    sources = set()
+    for k in changed_keys:
+        if k.startswith("descriptor-"):
+            sources.add(k[len("descriptor-"):])
+        elif k.startswith("iso-codes-"):
+            sources.add("iso:" + k[len("iso-codes-"):])
+    return [db["id"] for db in hazel.DATABASES
+            if any(cl["source"] in sources for cl in db["codes"].values())]
 
 
 def output(**kv) -> None:
@@ -165,6 +236,9 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="rebuild even if the records hash the same")
     ap.add_argument("--dry-run", action="store_true", help="report what changed and stop")
     ap.add_argument("--only", default="", help="limit the run to these database ids")
+    ap.add_argument("--accept-codes", action="store_true",
+                    help="after reviewing tools/hazel.py: record changed code lists and "
+                         "rebuild the databases that decode them")
     args = ap.parse_args()
     work = args.work.resolve()
     ids = [d["id"] for d in hazel.DATABASES]
@@ -176,12 +250,28 @@ def main() -> int:
     old = json.loads(UPSTREAM.read_text()) if UPSTREAM.exists() else {"databases": {},
                                                                        "documents": {}}
     docs = documents()
-    desc_changed, iso_changed = compare_documents(old["documents"], docs)
-    if old["documents"] and desc_changed:
-        print("NCEI changed a code list this catalog decodes: " + ", ".join(desc_changed) +
-              ". Review tools/hazel.py against the new descriptor, then rerun.", file=sys.stderr)
+    codes_changed, iso_changed = compare_documents(old["documents"], docs)
+    if not old["documents"]:
+        codes_changed = []  # the first run has nothing to compare with
+    bundle_url, bundle = app_bundle()
+    missing = help_labels_missing(bundle)
+    if missing:
+        print(f"labels quoted from the HazEL field help are no longer in {bundle_url}:\n  " +
+              "\n  ".join(missing) + "\nReview tools/hazel.py against the app's help, then "
+              "rerun.", file=sys.stderr)
         output(changed="false")
         return 2
+    relabel = []
+    if codes_changed and not args.accept_codes:
+        print("NCEI changed a code list this catalog decodes: " + ", ".join(codes_changed) +
+              ". Review tools/hazel.py against it, then rerun with --accept-codes.",
+              file=sys.stderr)
+        output(changed="false")
+        return 2
+    if codes_changed:
+        relabel = [c for c in decoding(codes_changed) if c in only]
+        print(f"accepting the changed code lists {codes_changed}; relabelling {relabel or 'none'}")
+        iso_changed = iso_changed + codes_changed  # recorded even if nothing is rebuilt
 
     raw = work / "raw"
     raw.mkdir(parents=True, exist_ok=True)
@@ -192,7 +282,8 @@ def main() -> int:
         hashes[cid] = build_data.records_sha256(records)
         counts[cid] = len(records)
     changed = [c for c in only
-               if args.force or old["databases"].get(c, {}).get("records_sha256") != hashes[c]]
+               if args.force or c in relabel
+               or old["databases"].get(c, {}).get("records_sha256") != hashes[c]]
     print(json.dumps({"records": {c: {"rows": counts[c], "changed": c in changed} for c in only},
                       "changed_iso_records": iso_changed}, indent=1))
     if not changed and not iso_changed:

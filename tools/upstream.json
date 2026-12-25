@@ -5,15 +5,30 @@
    "content_length": 96568,
    "sha256": "65fa01417722a79d7335893c0a532cf3678f418357494ad091a2e0a0565be755"
   },
+  "iso-codes-G012153": {
+   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G012153/xml",
+   "lists": 6,
+   "sha256": "88b38196059089560f5fe88c250d21c220d779ae53064cc770a172b3d0e4968d"
+  },
   "iso-G02151": {
    "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G02151/xml",
    "content_length": 132145,
    "sha256": "8222fe22c50c6fdcd8ce9b2185b1bc0b73f05eeefae002c3cb071d07dc311a34"
   },
+  "iso-codes-G02151": {
+   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G02151/xml",
+   "lists": 14,
+   "sha256": "e0dd95c59e4088fe886d2fe40cec0b95487ff7006ed03cf90ed3977b9fbd6fb4"
+  },
   "iso-G10147": {
    "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G10147/xml",
    "content_length": 89929,
    "sha256": "af5bc3e0790321f0caaf7583c49063dfce14e1ffce19b3239a4c9d5f1bdaeea2"
+  },
+  "iso-codes-G10147": {
+   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G10147/xml",
+   "lists": 6,
+   "sha256": "40d35f39d0721f920f450c09864d78cecaa59e09020836bdd6b8d7111810263c"
   },
   "descriptor-earthquake/regions": {
    "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/earthquake/regions",

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -133,6 +134,49 @@ ok(bd.records_sha256(VOLC_RECORDS) == bd.records_sha256(shuffled),
 changed = copy.deepcopy(VOLC_RECORDS)
 changed[0]["deathsTotal"] = 1
 ok(bd.records_sha256(VOLC_RECORDS) != bd.records_sha256(changed), "a changed value changes the hash")
+
+# Promotion: the marker stays when moving the built files in stops part-way,
+# and tools/upload_data.py refuses the publish dir; a full build clears it.
+work = Path(tempfile.mkdtemp())
+real = (bd.build_one, bd.REPORT, bd.connect, Path.replace)
+
+
+def fake_build(con, db, raw, staging):
+    (staging / db["id"]).mkdir(parents=True, exist_ok=True)
+    for ext in ("parquet", "pmtiles"):
+        (staging / db["id"] / f"{db['id']}.{ext}").write_text(ext)
+    return {"rows": 1}
+
+
+def failing_replace(self, target):
+    if Path(target).suffix == ".pmtiles":
+        raise OSError("disk full")
+    return real[3](self, target)
+
+
+try:
+    bd.build_one, bd.REPORT, bd.connect = fake_build, work / "report.json", lambda mem: None
+    argv = sys.argv
+    sys.argv = ["build_data.py", "--work", str(work), "--only", "earthquakes"]
+    Path.replace = failing_replace
+    try:
+        bd.main()
+        ok(False, "a failed promotion raises")
+    except OSError:
+        pass
+    Path.replace = real[3]
+    marker = work / "publish" / bd.MARKER
+    ok(marker.exists(), "an interrupted promotion leaves the marker")
+    ok(f'"{bd.MARKER}"' in (ROOT / "tools" / "upload_data.py").read_text(),
+       "tools/upload_data.py refuses a publish dir with the same marker")
+    bd.main()
+    ok(not marker.exists(), "a complete build clears the marker")
+    ok((work / "publish" / "earthquakes" / "earthquakes.pmtiles").read_text() == "pmtiles",
+       "a complete build moves every file in")
+finally:
+    sys.argv = argv
+    bd.build_one, bd.REPORT, bd.connect, Path.replace = real
+    shutil.rmtree(work, ignore_errors=True)
 
 if errors:
     raise SystemExit(1)

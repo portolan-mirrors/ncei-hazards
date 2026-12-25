@@ -46,6 +46,7 @@ import duckdb  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "tools" / "build_report.json"
+MARKER = ".promotion-incomplete"
 
 # Every point at every zoom (-r1) by default, so no event disappears from the
 # map at a low zoom. A database may set "base_zoom" in tools/hazel.py: below
@@ -298,6 +299,12 @@ def main() -> None:
         for cid in only:
             new[cid] = build_one(con, hazel.BY_ID[cid], work / "raw" / f"{cid}.json", staging)
         publish = work / "publish"
+        publish.mkdir(parents=True, exist_ok=True)
+        # Files are moved in one at a time. The marker stays if the move or
+        # the report write stops part-way, and tools/upload_data.py refuses
+        # a publish dir that carries it, because it may mix two builds.
+        marker = publish / MARKER
+        marker.touch()
         for cid in new:
             dest = publish / cid
             dest.mkdir(parents=True, exist_ok=True)
@@ -307,6 +314,7 @@ def main() -> None:
         shutil.rmtree(staging, ignore_errors=True)
     report.update(new)
     REPORT.write_text(json.dumps(report, indent=1, default=str) + "\n")
+    marker.unlink()
     print(f"wrote {REPORT}")
 
 

@@ -60,15 +60,19 @@ def retry_after(value: str | None, default: float) -> float:
     return max(0.0, (when - dt.datetime.now(dt.timezone.utc)).total_seconds())
 
 
-def get_json(url: str, tries: int = 6, pause: float = 0.25) -> dict:
-    """GET a JSON document with backoff. Raises FetchError after `tries`."""
+def get(url: str, parse=lambda body: body, tries: int = 6, pause: float = 0.25,
+        accept: str = "*/*", timeout: int = 60):
+    """GET url with backoff and return parse(body). A parse error counts as a
+    failed attempt, so a body cut short or garbled is fetched again. Retries
+    429, 5xx and network errors; any other HTTP error fails at once. Raises
+    FetchError after `tries`."""
     delay = 2.0
     for attempt in range(1, tries + 1):
         req = urllib.request.Request(url, headers={"User-Agent": hazel.USER_AGENT,
-                                                   "Accept": "application/json"})
+                                                   "Accept": accept})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                body = json.load(r)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = parse(r.read())
             time.sleep(pause)
             return body
         except urllib.error.HTTPError as exc:
@@ -76,15 +80,21 @@ def get_json(url: str, tries: int = 6, pause: float = 0.25) -> dict:
             if not retryable or attempt == tries:
                 raise FetchError(f"{url}: HTTP {exc.code}") from exc
             wait = retry_after(exc.headers.get("Retry-After"), delay)
-        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError,
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError,
                 http.client.HTTPException) as exc:
-            # HTTPException covers a body cut short (IncompleteRead).
+            # ValueError covers a JSON or XML parse failure; HTTPException a
+            # body cut short (IncompleteRead).
             if attempt == tries:
                 raise FetchError(f"{url}: {exc}") from exc
             wait = delay
         time.sleep(wait + random.uniform(0, 0.5))
         delay = min(delay * 2, 60)
     raise FetchError(url)  # unreachable
+
+
+def get_json(url: str, tries: int = 6, pause: float = 0.25) -> dict:
+    """GET a JSON document with backoff. Raises FetchError after `tries`."""
+    return get(url, json.loads, tries=tries, pause=pause, accept="application/json")
 
 
 def page_url(endpoint: str, page: int) -> str:
