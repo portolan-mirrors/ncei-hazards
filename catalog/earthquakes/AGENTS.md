@@ -42,8 +42,8 @@ GROUP BY ALL
 ORDER BY century;
 ```
 
-Earthquakes in a box, read through the bbox column (only the matching row groups
-are fetched):
+Earthquakes in a box, filtered on the bbox column, which needs no spatial
+extension:
 
 ```sql
 SELECT id, year, locationName, eqMagnitude, eqDepth

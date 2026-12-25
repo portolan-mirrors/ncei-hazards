@@ -14,7 +14,7 @@ contradict it.
 (`sourceEventValidity`, `sourceCauseCode`, `sourceEqMagnitude`) and `year`,
 `month`, `day` are copies from that event: the date is the date of the source,
 not of the arrival.
-<!-- SELECT r.id FROM read_parquet('https://data.source.coop/portolan-mirrors/ncei-hazards/tsunami-runups/tsunami-runups.parquet') r JOIN read_parquet('https://data.source.coop/portolan-mirrors/ncei-hazards/tsunami-events/tsunami-events.parquet') t ON r.tsunamiEventId = t.id WHERE r.year <> t.year OR r.sourceEventValidity IS DISTINCT FROM t.eventValidity -->
+<!-- SELECT r.id FROM read_parquet('https://data.source.coop/portolan-mirrors/ncei-hazards/tsunami-runups/tsunami-runups.parquet') r JOIN read_parquet('https://data.source.coop/portolan-mirrors/ncei-hazards/tsunami-events/tsunami-events.parquet') t ON r.tsunamiEventId = t.id WHERE r.year IS DISTINCT FROM t.year OR r.month IS DISTINCT FROM t.month OR r.day IS DISTINCT FROM t.day OR r.sourceEventValidity IS DISTINCT FROM t.eventValidity OR r.sourceCauseCode IS DISTINCT FROM t.causeCode OR r.sourceEqMagnitude IS DISTINCT FROM t.eqMagnitude -->
 
 The arrival is in `arrDay`/`arrHour`/`arrMin` (first wave) and
 `maxWaveArrDay`/`maxWaveArrHour`/`maxWaveArrMin` (largest wave), in UTC.

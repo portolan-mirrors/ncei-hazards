@@ -3,7 +3,7 @@
  "name": "Tsunami source events: Maximum water height (m)",
  "metadata": {
   "portolan:collection": "tsunami-events",
-  "description": "`maxWaterHeight`, the highest water height of all the event's runups; grey dots have none."
+  "description": "`maxWaterHeight`, NCEI's maximum water height for the event (it can differ from the highest runup); grey dots have none."
  },
  "sources": {
   "tsunami-events": {

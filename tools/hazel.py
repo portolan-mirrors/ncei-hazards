@@ -276,8 +276,8 @@ TSUNAMI_EVENT_COLUMNS = [
                                 "of the maximum effects."),
     ("regionCode", "INTEGER", "NCEI tsunami region code (decoded in `regionCodeLabel`)."),
     ("maxWaterHeight", "DOUBLE",
-     "Maximum water height above sea level of all runups of the event, in metres. For a tide "
-     "gauge, half of the maximum wave height minus the normal tide."),
+     "The maximum water height above sea level for this event, in metres (NCEI). It can "
+     "differ from the highest `runupHt` of the event's runups in tsunami-runups."),
     ("numRunups", "INTEGER", "Number of runups of this event in tsunami-runups."),
     ("numDeposits", "INTEGER", "Number of records of this event in NCEI's tsunami deposits "
                                "database (not mirrored here)."),
@@ -491,8 +491,8 @@ DATABASES = [
              "column": "maxWaterHeight",
              "classes": [(None, "#c6dbef"), (1, "#6baed6"), (3, "#2171b5"), (10, "#08519c"),
                          (30, "#08306b")],
-             "description": "`maxWaterHeight`, the highest water height of all the event's "
-                            "runups; grey dots have none."},
+             "description": "`maxWaterHeight`, NCEI's maximum water height for the event "
+                            "(it can differ from the highest runup); grey dots have none."},
             {"id": "deaths-total", "title": "Deaths, tsunami and source (NCEI description)",
              "kind": "match", "column": "deathsAmountOrderTotalLabel",
              "classes": [(PEOPLE["codes"][1], "#fcbba1"), (PEOPLE["codes"][2], "#fb6a4a"),

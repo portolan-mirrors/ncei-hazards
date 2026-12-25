@@ -6,7 +6,7 @@
 
 ## What the data describes
 
-This collection has 3,146 records (`table:row_count` in [collection.json](collection.json)), 470 of them with no location and a null geometry. The earliest is from 2000 BC and the latest from 2026-11-30. NCEI compiles the record from scientific and historical catalogs, agency reports, post-event surveys, journal articles and newspapers, and updates it "upon the availability of new" data ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151)). It is a catalog of events with human consequences rather than a complete instrumental record.
+This collection has 3,146 records (`table:row_count` in [collection.json](collection.json)), 470 of them with no location and a null geometry. The earliest is from 2000 BC and the latest from 2026-11-30. NCEI compiles the record from scientific and historical catalogs, agency reports, post-event surveys, journal articles and newspapers, and updates it "upon the availability of new" data ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151)). It lists reported tsunami sources whether or not they caused damage, including seiches and entries NCEI marks as doubtful or erroneous; how complete it is varies with place and period.
 
 Related collections:
 
@@ -58,7 +58,7 @@ ORDER BY events DESC;
 | Maximum water height (m) | `maxWaterHeight` | below 1, 1 to 3, 3 to 10, 10 to 30, 30 and more |
 | Deaths, tsunami and source (NCEI description) | `deathsAmountOrderTotalLabel` | Few (~1 to 50 people), Some (~51 to 100 people), Many (~101 to 1000 people), Very Many (~1001 or more people) |
 
-Grey points have no value in the styled column.
+Grey points have no value in the styled column, or a value outside the listed classes.
 
 ## Known limitations
 

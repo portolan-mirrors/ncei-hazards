@@ -132,6 +132,20 @@ def era(year: int) -> str:
     return f"{-year} BC" if year < 0 else f"AD {year}"
 
 
+# What each database counts, for the README; NCEI's selection criteria differ.
+SCOPE = {
+    "earthquakes": ("Only significant earthquakes are listed, so it is a catalog of events with "
+                    "human consequences or great size, not a complete instrumental record."),
+    "volcanic-eruptions": ("Only significant eruptions are listed, so it is a catalog of events "
+                           "with human consequences or great size, not a complete record of "
+                           "eruptions."),
+    "tsunami-events": ("It lists reported tsunami sources whether or not they caused damage, "
+                       "including seiches and entries NCEI marks as doubtful or erroneous; how "
+                       "complete it is varies with place and period."),
+    "tsunami-runups": ("It lists observations of tsunami waves whether or not they caused damage: "
+                       "eyewitness reports, tide and deep-ocean gauges and field surveys; how "
+                       "complete it is varies with place and period."),
+}
 DESCRIPTIONS = {
     "earthquakes": (
         "Earthquakes from {first} to {last} that NCEI classes as significant: each caused deaths, "
@@ -455,7 +469,7 @@ def collection_readme(db: dict, rep: dict, coll: dict) -> str:
 
 ## What the data describes
 
-This collection has {row_count_sentence(rep)}. The earliest is from {era(rep['first_year'])} and the latest from {rep['last_date']}. NCEI compiles the record from scientific and historical catalogs, agency reports, post-event surveys, journal articles and newspapers, and updates it "upon the availability of new" data ([ISO record]({hazel.LANDING.format(db['iso'])})). It is a catalog of events with human consequences rather than a complete instrumental record.
+This collection has {row_count_sentence(rep)}. The earliest is from {era(rep['first_year'])} and the latest from {rep['last_date']}. NCEI compiles the record from scientific and historical catalogs, agency reports, post-event surveys, journal articles and newspapers, and updates it "upon the availability of new" data ([ISO record]({hazel.LANDING.format(db['iso'])})). {SCOPE[db['id']]}
 
 Related collections:
 
@@ -481,7 +495,7 @@ Every column has a description in `table:columns` in [collection.json](collectio
 |---|---|---|
 {styles}
 
-Grey points have no value in the styled column.
+Grey points have no value in the styled column, or a value outside the listed classes.
 
 ## Known limitations
 

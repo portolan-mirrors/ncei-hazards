@@ -125,12 +125,12 @@
    "href": "./styles/max-water-height.json",
    "type": "application/vnd.mapbox.style+json",
    "title": "Maximum water height (m)",
-   "description": "`maxWaterHeight`, the highest water height of all the event's runups; grey dots have none. Classes: below 1, 1 to 3, 3 to 10, 10 to 30, 30 and more.",
+   "description": "`maxWaterHeight`, NCEI's maximum water height for the event (it can differ from the highest runup); grey dots have none. Classes: below 1, 1 to 3, 3 to 10, 10 to 30, 30 and more.",
    "roles": [
     "style"
    ],
-   "file:size": 1551,
-   "file:checksum": "12208ead455eef9c565bca5374a2d1f9a6d216ebfe3faa9a724a43f0d0811225abc7"
+   "file:size": 1581,
+   "file:checksum": "1220c6fa700b03c2cd254529d88e38ec02bd9396af2c02c4209fdffe06ee345795dd"
   },
   "style-deaths-total": {
    "href": "./styles/deaths-total.json",
@@ -366,7 +366,7 @@
   {
    "name": "maxWaterHeight",
    "type": "float64",
-   "description": "Maximum water height above sea level of all runups of the event, in metres. For a tide gauge, half of the maximum wave height minus the normal tide."
+   "description": "The maximum water height above sea level for this event, in metres (NCEI). It can differ from the highest `runupHt` of the event's runups in tsunami-runups."
   },
   {
    "name": "numRunups",
