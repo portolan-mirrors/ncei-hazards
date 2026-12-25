@@ -81,7 +81,7 @@ ORDER BY t.maxWaterHeight DESC NULLS LAST
 LIMIT 10;
 ```
 
-The 1958 Lituya Bay landslide tsunami in Alaska tops this list. Use a `LEFT JOIN`
+Use a `LEFT JOIN`
 to keep tsunamis whose source was not a significant earthquake (landslides,
 volcanoes, meteorological events).
 
@@ -122,10 +122,11 @@ LIMIT 10;
 - **No location.** Records with no coordinates keep a null `geometry` (and `bbox`)
   so their ids still join. A spatial filter silently drops them; count them with
   `count(*) FILTER (WHERE geometry IS NULL)`.
-- **Not a complete record.** NCEI warns that the reporting of destructive events "is
-  not homogeneous in space or time, particularly for periods prior to the 1900s"
+- **Not a complete record.** NCEI warns that the reporting of large or destructive
+  earthquakes "is not homogeneous in space or time, particularly for periods prior to the 1900s"
   ([NCEI](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/global-historical-data#uncertainty)).
-  Counts per century measure the written record, not hazard frequency.
+  The same written record underlies the tsunami and volcano tables, so counts per
+  century measure what was written down, not how often a hazard occurs.
 - **Erroneous entries are kept.** Tsunami events with `eventValidity = -1` are entries
   NCEI marks as erroneous; filter `eventValidity > 0` for real tsunamis.
 

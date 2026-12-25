@@ -108,7 +108,7 @@
     "default"
    ],
    "file:size": 1510,
-   "file:checksum": "12205383648630503b2636421283a1fcf965189a1946190457643436865a5deedf0f"
+   "file:checksum": "12200ff0fa74706c7f5e183d6ebb47959c5aaf2b3137501c37e9b0e8c9dc8373000b"
   },
   "style-measurement-type": {
    "href": "./styles/measurement-type.json",
@@ -151,8 +151,8 @@
    "roles": [
     "thumbnail"
    ],
-   "file:size": 256346,
-   "file:checksum": "1220b791cde9d9120fa3f5990e15c21042d8e953baae9b8fa550f76ee4cbef2bcc47"
+   "file:size": 255894,
+   "file:checksum": "12201ef70dc8b97a5f91e7ee5141595524a102e57efbf334ba6ff6ce6d175da5be5e"
   },
   "iso-metadata": {
    "href": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G02151/xml",

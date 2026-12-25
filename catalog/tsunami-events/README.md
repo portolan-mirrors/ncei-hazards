@@ -66,14 +66,18 @@ Grey points have no value in the styled column, or a value outside the listed cl
 - The reference level of old water heights is not always clear, and some events may be listed twice under Julian and Gregorian dates ([NCEI](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/global-historical-data#uncertainty)).
 - The `eqMagnitude` stored on an event can differ from the linked earthquake's own; see [AGENTS.md](AGENTS.md).
 
+## Uses
+
+NCEI: "These data are necessary for tsunami hazard assessments, mitigation efforts, and warning guidance" ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151)). Not suited to comparing old water heights with recent ones at face value: NCEI notes "it is not always clear which reference level was used" ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151)).
+
 ## License and citation
 
-US Government work, unrestricted access (NOAA NCEI). NCEI's metadata states: "Access to this dataset is unrestricted." and "While every effort has been made to ensure that these data are accurate and reliable within the limits of the current state of the art, NOAA cannot assume liability for any damages caused by any errors or omissions in the data, nor as a result of the failure of the data to function on a particular system. NOAA makes no warranty, expressed or implied, nor does the fact of distribution constitute such a warranty."
+US Government work, unrestricted access (NOAA NCEI); NCEI's access statement and NOAA's disclaimer are in the [catalog README](../README.md#license).
 
 Cite as: National Geophysical Data Center / World Data Service: NCEI/WDS Global Historical Tsunami Database. NOAA National Centers for Environmental Information. doi:10.7289/V5PN93H7 [access date].
 
 ## Provenance
 
-Paged from `https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events` (200 records a page, two requests at a time, retries with backoff) by `tools/fetch.py`. The fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (records with no or half a coordinate keep a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column and PMTiles (tippecanoe, zoom 0-9). The API has no edit date, so the monthly sync compares a hash of the records with the last build. Last data change: 2026-12-25T03:35:57Z.
+Paged from `https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events` and built as the [catalog README](../README.md#how-the-files-are-built) describes; `processing_notes` in [collection.json](collection.json) has the details. Last data change: 2026-12-25T03:35:57Z.
 
 Source: [NCEI HazEL search page of the tsunami source events (original source)](https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/event-search). Metadata: [ISO 19115 record G02151](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151).

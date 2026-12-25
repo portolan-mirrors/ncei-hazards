@@ -1,0 +1,171 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/ncei-hazards/catalog/catalog.json",
+ "repo": "/home/ubuntu/ncei-hazards",
+ "grade": "B",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid 0.5.2 ran: 0 errors, 0 warnings, 4 info (PTL-PRO-002, no upstream STAC exists) \u2014 /rashid"
+ },
+ "invented_claims": 0,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid clean (0 errors, 0 warnings). Every table:columns entry is described, every coded column has a decoded Label column with a cited NCEI code list, and all seven join keys are documented with checks."
+  },
+  "honesty": {
+   "grade": "B",
+   "summary": "Every checked claim is sourced (ISO records, HazEL help, API descriptors) and all 19 claim checks hold; counts are generated. One hand-written query result in the catalog AGENTS.md will drift (F1)."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "Each README covers data, creator, count, vintage, schema, code lists, quickstart, limits, licence, citation and provenance; each AGENTS.md covers joins, quirks and recipes; the root guide covers CRS, joins and structure."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "All 15 documented SQL blocks read published URLs and return results, including joins across three collections and a spherical-distance recipe (/queries)."
+  },
+  "visuals": {
+   "grade": "B",
+   "summary": "Four framed thumbnails with data, 15 data-driven styles with a default each, all match labels present, distinct palettes, no tiles above full extent. The runups thumbnail's palest class is hard to see at card size (F2)."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "Four collections, one database each, short lowercase ids, descriptive titles; a flat root fits four sibling databases from one publisher."
+  },
+  "maintenance": {
+   "grade": "B",
+   "summary": "updated is current, via links point at each HazEL search page, contact email and navigation links are present, docs are generated; one link 404s because the repository is not pushed yet (F3)."
+  },
+  "concision": {
+   "grade": "B",
+   "summary": "AGENTS.md files are distinct (no similarity flags), but the licence quote and provenance paragraph are copied verbatim into all four collection READMEs (F4)."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "/repo: tools/make_catalog.py builds catalog/; vcs_link_matches_remote true; issues link is the same repository."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "/repo/ci_validates_on_pull_request true (ci.yml runs rashid via tests/run_all.py); /repo/ci_checks_docs_on_schedule true (docs-check.yml runs tests/test_queries.py weekly against the bucket)."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "/icon: 64x64 PNG that decodes; viewed: a seismogram over a wave, clear at small size."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Registry submission review: waived (/registry)."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "/rashid: 0 errors, 0 warnings."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "Biases (significance selection, non-homogeneous reporting) and cited definitions are present, but there are no suggested uses grounded in real applications and no quantified accuracy."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "READMEs describe what each database records and its selection criteria, e.g. earthquakes README 'Earthquakes from 2150 BC to 2026-12-13 that NCEI classes as significant'."
+   },
+   "experience": {
+    "met": false,
+    "evidence": "The runups thumbnail fails the legibility question (F2)."
+   }
+  }
+ },
+ "computation": [
+  "1. ceiling: none (rashid ran, 0 errors)",
+  "2. areas: machine A, honesty B, documentation A, access A, visuals B, organization A, maintenance B, concision B",
+  "3. lowest area B; 3 of the other 7 areas are A (needs 5) -> B",
+  "4. honesty cap: 0 invented claims -> B",
+  "5. ceiling none -> B",
+  "6. grade is not A; A requirements not applied -> B",
+  "7. A+ not applicable -> B"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": ".",
+    "file": "docs/root/AGENTS.md",
+    "line": 84
+   },
+   "quote": "The 1958 Lituya Bay landslide tsunami in Alaska tops this list.",
+   "fact": "/queries/1",
+   "evidence": "The query returns Lituya Bay first today, but the sentence states a result by hand and nothing re-checks it when a sync adds a taller event.",
+   "fix": "Drop the sentence or replace it with a claim-check comment that fails when the top row changes."
+  },
+  {
+   "id": "F2",
+   "area": "visuals",
+   "severity": "minor",
+   "kind": "weak",
+   "where": {
+    "node": "tsunami-runups",
+    "file": "thumbnails/tsunami-runups.png",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/nodes/3/thumbnail",
+   "evidence": "Viewed: the below-0.5 m class (#ffffcc) is near-white over the light grey basemap, so most Pacific and Indian Ocean runups vanish at 350x230 (luminance_stddev 8.1, the lowest of the four).",
+   "fix": "Start the water-height ramp at a mid-tone such as #c7e9b4 so the lowest class reads at card size, then re-render the thumbnail."
+  },
+  {
+   "id": "F3",
+   "area": "maintenance",
+   "severity": "minor",
+   "kind": "broken",
+   "where": {
+    "node": ".",
+    "file": "docs/root/README.md",
+    "line": 24
+   },
+   "quote": "A [scheduled workflow](https://github.com/portolan-mirrors/ncei-hazards/blob/main/.github/workflows/sync.yml)",
+   "fact": "/links/broken/0",
+   "evidence": "HTTP 404: the local commits are not yet pushed to github.com/portolan-mirrors/ncei-hazards.",
+   "fix": "Push main so the workflow link resolves."
+  },
+  {
+   "id": "F4",
+   "area": "concision",
+   "severity": "minor",
+   "kind": "duplicated",
+   "where": {
+    "node": "tsunami-runups",
+    "file": "docs/tsunami-runups/README.md",
+    "line": 69
+   },
+   "quote": "US Government work, unrestricted access (NOAA NCEI). NCEI's metadata states: \"Access to this dataset is unrestricted.\" and \"While every effort has been made to ensure that these data are accurate and reliable within the limits of the current state of the art, NOAA cannot assume liability for any damages caused by any errors or omissions in the data, nor as a result of the failure of the data to function on a particular system. NOAA makes no warranty, expressed or implied, nor does the fact of distribution constitute such a warranty.\"",
+   "fact": "/readme_similarity",
+   "evidence": "The same licence quote (and the same provenance pipeline paragraph, line 75) appears verbatim in all four collection READMEs; README similarity reaches 0.784.",
+   "fix": "State the licence quote and the shared pipeline once in the root README and keep only each collection's endpoint, ISO record and citation in its own README."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "earthquakes",
+   "tsunami-events",
+   "tsunami-runups",
+   "volcanic-eruptions"
+  ],
+  "claims_checked": 45,
+  "unverified": []
+ }
+}

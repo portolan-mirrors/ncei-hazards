@@ -132,6 +132,33 @@ def era(year: int) -> str:
     return f"{-year} BC" if year < 0 else f"AD {year}"
 
 
+# What NCEI says each database is for (the purpose of its ISO record), and
+# the uses its own caveats rule out.
+USES = {
+    "earthquakes": ("NCEI: \"These data are necessary for earthquake hazard assessments and "
+                    "mitigation efforts\" ([ISO record](" + hazel.LANDING.format("G012153") +
+                    ")). Not suited to trends in seismic activity: NCEI warns that \"it is misleading to use "
+                    "the numbers of significant earthquakes\" to suggest an increase in "
+                    "worldwide seismic activity, because reporting follows the written history of "
+                    "each region ([NCEI caveat](" + hazel.INTRO + "#uncertainty))."),
+    "tsunami-events": ("NCEI: \"These data are necessary for tsunami hazard assessments, "
+                       "mitigation efforts, and warning guidance\" ([ISO record](" +
+                       hazel.LANDING.format("G02151") + ")). Not suited to comparing old water heights "
+                       "with recent ones at face value: NCEI notes \"it is not always clear which "
+                       "reference level was used\" ([ISO record](" + hazel.LANDING.format("G02151") +
+                       "))."),
+    "tsunami-runups": ("NCEI: \"These data are necessary for tsunami hazard assessments, "
+                       "mitigation efforts, and warning guidance\", and arrival and travel times "
+                       "\"are valuable in verifying tsunami travel time models\" ([ISO record](" +
+                       hazel.LANDING.format("G02151") + ")). Not suited to comparing heights "
+                       "across measurement types: a tide-gauge height is half the wave height, a "
+                       "runup height the elevation reached inland (see [AGENTS.md](AGENTS.md))."),
+    "volcanic-eruptions": ("NCEI: \"These data are necessary for volcanic hazard assessments "
+                           "and mitigation efforts\" ([ISO record](" +
+                           hazel.LANDING.format("G10147") + ")). Not suited to eruption "
+                           "frequency: only significant events are listed, and NCEI points to "
+                           "the Smithsonian Global Volcanism Program for all eruptions."),
+}
 # What each database counts, for the README; NCEI's selection criteria differ.
 SCOPE = {
     "earthquakes": ("Only significant earthquakes are listed (by the criteria above: deaths, "
@@ -502,15 +529,19 @@ Grey points have no value in the styled column, or a value outside the listed cl
 
 {limits}
 
+## Uses
+
+{USES[db['id']]}
+
 ## License and citation
 
-{hazel.LICENSE_TITLE}. NCEI's metadata states: "Access to this dataset is unrestricted." and "{hazel.USE_LIMITATION}"
+{hazel.LICENSE_TITLE}; NCEI's access statement and NOAA's disclaimer are in the [catalog README](../README.md#license).
 
 Cite as: {db['citation']} [access date].
 
 ## Provenance
 
-{coll['processing_notes']}
+Paged from `{hazel.API}/{db['endpoint']}` and built as the [catalog README](../README.md#how-the-files-are-built) describes; `processing_notes` in [collection.json](collection.json) has the details. Last data change: {coll['updated']}.
 
 Source: [{coll['links'][5]['title']}]({db['search']}). Metadata: [ISO 19115 record {db['iso']}]({hazel.LANDING.format(db['iso'])}).
 """
@@ -526,7 +557,7 @@ def root_readme(reports: dict) -> str:
 
 [Open in data browser]({hazel.BROWSER}/catalog.json) · [Source repository]({hazel.REPO}) · [Report a problem]({hazel.REPO}/issues) · [Hosting repository]({hazel.HOSTING})
 
-A Portolan mirror of the global historical hazard databases that the [NOAA National Centers for Environmental Information (NCEI)]({hazel.HAZARDS_PAGE}) and the World Data Service for Geophysics compile: significant earthquakes, tsunami source events and their runup observations, and significant volcanic eruptions, back to the Bronze Age. NCEI serves them through its [HazEL]({hazel.HAZEL}) search interface and API. Here each database is one GeoParquet of points with PMTiles map tiles, data-driven styles and decoded code lists, refreshed monthly.
+A Portolan mirror of the global historical hazard databases that the [NOAA National Centers for Environmental Information (NCEI)]({hazel.HAZARDS_PAGE}) and the World Data Service for Geophysics compile: significant earthquakes, tsunami source events and their runup observations, and significant volcanic eruptions, back to {era(min(r['first_year'] for r in reports.values()))}. NCEI serves them through its [HazEL]({hazel.HAZEL}) search interface and API. Here each database is one GeoParquet of points with PMTiles map tiles, data-driven styles and decoded code lists, refreshed monthly.
 
 The four tables are linked: a tsunami names its source earthquake and eruption, each runup names its tsunami, and earthquakes and eruptions name the tsunami they caused. The [agent guide](AGENTS.md) documents the joins with DuckDB recipes.
 
@@ -538,7 +569,11 @@ Record counts are `table:row_count` in each collection.json, regenerated at ever
 
 ## License
 
-{hazel.LICENSE_TITLE}. NCEI's ISO metadata for each database states "Access to this dataset is unrestricted." NCEI asks users to cite each database by its DOI; the citation is in each collection's README and in `sci:citation`.
+{hazel.LICENSE_TITLE}. NCEI's ISO metadata for each database states "Access to this dataset is unrestricted." and "{hazel.USE_LIMITATION}" NCEI asks users to cite each database by its DOI; the citation is in each collection's README and in `sci:citation`.
+
+## How the files are built
+
+`tools/fetch.py` pages each database from the [HazEL API]({hazel.API}) (200 records a page, two requests at a time, retries with backoff), and a fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (a record with no or half a coordinate keeps a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column, plus PMTiles from tippecanoe. Values are otherwise unchanged.
 
 ## How this mirror stays current
 

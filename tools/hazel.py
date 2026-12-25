@@ -523,7 +523,7 @@ DATABASES = [
         "styles": [
             {"id": "water-height", "title": "Maximum water height at the location (m)",
              "default": True, "kind": "step", "column": "runupHt",
-             "classes": [(None, "#ffffcc"), (0.5, "#a1dab4"), (1, "#41b6c4"), (3, "#2c7fb8"),
+             "classes": [(None, "#c7e9b4"), (0.5, "#7fcdbb"), (1, "#41b6c4"), (3, "#2c7fb8"),
                          (10, "#253494")],
              "description": "`runupHt` of each observation; grey dots have no height."},
             {"id": "measurement-type", "title": "Type of measurement", "kind": "match",

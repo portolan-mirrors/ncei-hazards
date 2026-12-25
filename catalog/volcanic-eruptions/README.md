@@ -61,14 +61,18 @@ Grey points have no value in the styled column, or a value outside the listed cl
 - `eruption` false marks a significant volcanic event that was not an eruption.
 - Volcano types, statuses and numbers follow the Smithsonian Global Volcanism Program, which NCEI cites as a primary source; GVP's own database is not mirrored here.
 
+## Uses
+
+NCEI: "These data are necessary for volcanic hazard assessments and mitigation efforts" ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G10147)). Not suited to eruption frequency: only significant events are listed, and NCEI points to the Smithsonian Global Volcanism Program for all eruptions.
+
 ## License and citation
 
-US Government work, unrestricted access (NOAA NCEI). NCEI's metadata states: "Access to this dataset is unrestricted." and "While every effort has been made to ensure that these data are accurate and reliable within the limits of the current state of the art, NOAA cannot assume liability for any damages caused by any errors or omissions in the data, nor as a result of the failure of the data to function on a particular system. NOAA makes no warranty, expressed or implied, nor does the fact of distribution constitute such a warranty."
+US Government work, unrestricted access (NOAA NCEI); NCEI's access statement and NOAA's disclaimer are in the [catalog README](../README.md#license).
 
 Cite as: National Geophysical Data Center / World Data Service (NGDC/WDS): NCEI/WDS Global Significant Volcanic Eruptions Database. NOAA National Centers for Environmental Information. doi:10.7289/V5JW8BSH [access date].
 
 ## Provenance
 
-Paged from `https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/volcanoes` (200 records a page, two requests at a time, retries with backoff) by `tools/fetch.py`. The fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (records with no or half a coordinate keep a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column and PMTiles (tippecanoe, zoom 0-9). The API has no edit date, so the monthly sync compares a hash of the records with the last build. Last data change: 2026-12-25T03:35:57Z.
+Paged from `https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/volcanoes` and built as the [catalog README](../README.md#how-the-files-are-built) describes; `processing_notes` in [collection.json](collection.json) has the details. Last data change: 2026-12-25T03:35:57Z.
 
 Source: [NCEI HazEL search page of the significant volcanic eruptions (original source)](https://www.ngdc.noaa.gov/hazel/view/hazards/volcano/event-search). Metadata: [ISO 19115 record G10147](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G10147).
