@@ -5,11 +5,6 @@
    "content_length": 96568,
    "sha256": "65fa01417722a79d7335893c0a532cf3678f418357494ad091a2e0a0565be755"
   },
-  "iso-codes-G012153": {
-   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G012153/xml",
-   "lists": 6,
-   "sha256": "88b38196059089560f5fe88c250d21c220d779ae53064cc770a172b3d0e4968d"
-  },
   "iso-G02151": {
    "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G02151/xml",
    "content_length": 132145,
@@ -17,18 +12,16 @@
   },
   "iso-codes-G02151": {
    "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G02151/xml",
-   "lists": 14,
-   "sha256": "e0dd95c59e4088fe886d2fe40cec0b95487ff7006ed03cf90ed3977b9fbd6fb4"
+   "lists": [
+    "First Motion",
+    "Type of Measurement"
+   ],
+   "sha256": "bf9cf04f0876c2e0277c5c4d45e065d3432e12e0a23437462517768242ab80a5"
   },
   "iso-G10147": {
    "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G10147/xml",
    "content_length": 89929,
    "sha256": "af5bc3e0790321f0caaf7583c49063dfce14e1ffce19b3239a4c9d5f1bdaeea2"
-  },
-  "iso-codes-G10147": {
-   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G10147/xml",
-   "lists": 6,
-   "sha256": "40d35f39d0721f920f450c09864d78cecaa59e09020836bdd6b8d7111810263c"
   },
   "descriptor-earthquake/regions": {
    "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/earthquake/regions",
@@ -65,6 +58,62 @@
   "descriptor-volcano/agents": {
    "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/volcano/agents",
    "sha256": "b4c2846d133354e1da771760c97e55fae7f4b95544c748d30cf8b708d6f5b704"
+  },
+  "labels-earthquake/regions": {
+   "source": "earthquake/regions",
+   "sha256": "1e7925b5048c918311fe42782f560749438635ebb989048a977cada0acd7c0d9"
+  },
+  "labels-effect/people": {
+   "source": "effect/people",
+   "sha256": "586ed7095f88a156d58d40126985ff85e0cfc56d7b5211e40cd4785e7de0e409"
+  },
+  "labels-effect/damage": {
+   "source": "effect/damage",
+   "sha256": "6ee1f68d8faa244592c8778e22b61f56170ccdc5b6c97fcf7df2d1d68e32ef52"
+  },
+  "labels-effect/houses": {
+   "source": "effect/houses",
+   "sha256": "4f4b7503ba6ba7841f6f9d00b091419fa58f0e5942246da45ab1ddc76813f8c2"
+  },
+  "labels-tsunami/validity": {
+   "source": "tsunami/validity",
+   "sha256": "6a73f753c3977f9742ae2011e35009819348115f300c9f0b870ddfc9832b473d"
+  },
+  "labels-tsunami/causes": {
+   "source": "tsunami/causes",
+   "sha256": "a453c1fd2b2ab9153017eb0628b4b6b06d3f7d3ed0027f5eea6600ae0c781acc"
+  },
+  "labels-tsunami/regions": {
+   "source": "tsunami/regions",
+   "sha256": "ed9fe21f4c6e946c0d73e708cb80e7fe80e7146f1d5c91a9644914531cddaa92"
+  },
+  "labels-help:tsunami": {
+   "source": "help:tsunami",
+   "sha256": "6c4ddef3c124b494634b67def43980cadeddd267a098e2d491fee48e84885cab"
+  },
+  "labels-help:runup": {
+   "source": "help:runup",
+   "sha256": "b6938e7e3fcc59798d7b2bbffc6073ecc8bb354a625ae1053a18ca8b8e9c4321"
+  },
+  "labels-tsunami/runup/regions": {
+   "source": "tsunami/runup/regions",
+   "sha256": "f8e6f56b753112a0a27d08f52d798b7088a835d86ebc35053492f4410d1f340d"
+  },
+  "labels-iso:G02151-Type of Measurement": {
+   "source": "iso:G02151",
+   "sha256": "bb7a2bf752482f2b27f45cc1ae818b867f8576bdbadbee38e3d5c6c282db71e3"
+  },
+  "labels-iso:G02151-First Motion": {
+   "source": "iso:G02151",
+   "sha256": "a07ba660514dcfb578ce0ef1d98a361a68841b39c7177ae5fe3e286f459d4882"
+  },
+  "labels-help:volcano": {
+   "source": "help:volcano",
+   "sha256": "0c5bc62e137f0742787ba01c87015ae29c45a88823ca81b79b1e5c755f4373c5"
+  },
+  "labels-volcano/agents": {
+   "source": "volcano/agents",
+   "sha256": "64a626b56d2c657b16fb01bb7ad1ae5e7d92929dad58be428e7da490e568c7d8"
   }
  },
  "checked": "2026-12-25T03:35:57Z",

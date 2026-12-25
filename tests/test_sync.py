@@ -43,31 +43,40 @@ for cid in ids:
     check(s.get("records_sha256") == report[cid]["records_sha256"],
           f"{cid}: upstream.json and build_report.json describe the same records")
     check(s.get("rows") == report[cid]["rows"], f"{cid}: same row count in both state files")
-want_docs = {f"iso-{d['iso']}" for d in hazel.DATABASES} | {
-    f"iso-codes-{d['iso']}" for d in hazel.DATABASES} | {
-    f"descriptor-{k}" for k in sync.DESCRIPTOR_KEYS}
+want_docs = {f"iso-{d['iso']}" for d in hazel.DATABASES} | {"iso-codes-G02151"} | {
+    f"descriptor-{k}" for k in sync.DESCRIPTOR_KEYS} | set(sync.label_documents())
 check(set(state["documents"]) == want_docs, "every ISO record and descriptor is tracked")
 
 docs = state["documents"]
-check(sync.compare_documents(docs, copy.deepcopy(docs)) == ([], []), "identical documents: no change")
+check(sync.compare_documents(docs, copy.deepcopy(docs)) == ([], [], []),
+      "identical documents: no change")
+check({k: v for k, v in docs.items() if k.startswith("labels-")} == sync.label_documents(),
+      "upstream.json records the labels tools/hazel.py decodes today")
 new = copy.deepcopy(docs)
 new["descriptor-effect/damage"]["sha256"] = "0" * 64
-check(sync.compare_documents(docs, new) == (["descriptor-effect/damage"], []),
+check(sync.compare_documents(docs, new) == (["descriptor-effect/damage"], [], []),
       "a changed descriptor is reported for review")
 new = copy.deepcopy(docs)
 new["iso-G02151"]["sha256"] = "0" * 64
-check(sync.compare_documents(docs, new) == ([], ["iso-G02151"]),
+check(sync.compare_documents(docs, new) == ([], ["iso-G02151"], []),
       "a changed ISO record is a metadata change")
 
 new = copy.deepcopy(docs)
 new["iso-codes-G02151"]["sha256"] = "0" * 64
-check(sync.compare_documents(docs, new) == (["iso-codes-G02151"], []),
+check(sync.compare_documents(docs, new) == (["iso-codes-G02151"], [], []),
       "a changed code list inside an ISO record is reported for review")
 check(sync.decoding(["iso-codes-G02151"]) == ["tsunami-runups"],
       "the ISO code lists of G02151 relabel the runups")
 check(sync.decoding(["descriptor-effect/damage"]) == ids,
       "the damage descriptor relabels every database")
-check(sync.decoding(["iso-codes-G10147"]) == [], "an ISO record no list quotes relabels nothing")
+check(not any(k.startswith(("iso-codes-G10147", "iso-codes-G012153")) for k in docs),
+      "ISO records no list quotes are tracked as metadata only")
+new = copy.deepcopy(docs)
+new["labels-help:runup"]["sha256"] = "0" * 64
+check(sync.compare_documents(docs, new) == ([], [], ["labels-help:runup"]),
+      "an edited label in tools/hazel.py is a relabel, not a review stop")
+check(sync.decoding(["labels-help:runup"], new) == ["tsunami-runups"],
+      "an edited help:runup label relabels the runups")
 
 XML = """<gmi:MI_Metadata xmlns:gmi="http://www.isotc211.org/2005/gmi"
   xmlns:gco="http://www.isotc211.org/2005/gco"><gmi:MI_RangeElementDescription>
@@ -79,6 +88,9 @@ FALL = ("<gmi:rangeElement><gco:Record><gco:CharacterString>F = Fall</gco:Charac
         "</gco:Record></gmi:rangeElement>")
 a = sync.iso_code_lists(XML.format(more=FALL, date="2025").encode())
 check(a == [["First Motion", ["R = Rise", "F = Fall"]]], "ISO code lists are read with their name")
+check(sync.iso_code_lists(XML.format(more=FALL, date="2025").encode(), {"First Motion", "Gone"}) ==
+      [["First Motion", ["R = Rise", "F = Fall"]], ["Gone", None]],
+      "only the quoted ISO lists are kept, and a missing one shows as None")
 check(sync.digest(a) == sync.digest(sync.iso_code_lists(XML.format(more=FALL, date="2026").encode())),
       "an ISO edit outside the code lists leaves their hash alone")
 check(sync.digest(a) != sync.digest(sync.iso_code_lists(XML.format(more="", date="2025").encode())),
@@ -176,6 +188,55 @@ finally:
     sync.run, sync.documents, sync.app_bundle, sync.fetch.fetch_database = (
         real_run, real_docs, real_bundle, real_fetch)
     shutil.rmtree(wtmp, ignore_errors=True)
+
+# main() through the review stop and its acceptance, with run() stubbed.
+calls = []
+real_run, real_docs, real_bundle, real_fetch = (sync.run, sync.documents, sync.app_bundle,
+                                                sync.fetch.fetch_database)
+
+
+def main_with(documents, *args):
+    calls.clear()
+    sync.documents = lambda: documents
+    argv, sys.argv = sys.argv, ["sync.py", "--work", str(wtmp2)] + list(args)
+    try:
+        return sync.main()
+    except SystemExit as exc:
+        return f"exit: {str(exc)[:40]}"
+    finally:
+        sys.argv = argv
+
+
+wtmp2 = Path(tempfile.mkdtemp())
+saved_state = sync.UPSTREAM.read_bytes()
+try:
+    sync.run = lambda work, old, docs, changed, *a: calls.append(sorted(changed)) or 0
+    sync.app_bundle = lambda: ("bundle", labels)
+    sync.fetch.fetch_database = lambda db: [{"id": 1}]
+    fake_state = copy.deepcopy(state)
+    for cid in ids:
+        fake_state["databases"][cid]["records_sha256"] = sync.build_data.records_sha256([{"id": 1}])
+    sync.UPSTREAM.write_text(json.dumps(fake_state))
+    check(main_with(state["documents"]) == 0 and calls == [], "nothing changed: no run")
+    moved = copy.deepcopy(state["documents"])
+    moved["iso-codes-G02151"]["sha256"] = "0" * 64
+    check(main_with(moved) == 2 and calls == [], "a changed ISO code list stops with exit 2")
+    check(main_with(moved, "--accept-codes") == 0 and calls == [["tsunami-runups"]],
+          "--accept-codes rebuilds the database that decodes it")
+    damage = copy.deepcopy(state["documents"])
+    damage["descriptor-effect/damage"]["sha256"] = "0" * 64
+    check(str(main_with(damage, "--accept-codes", "--only", "earthquakes")).startswith("exit"),
+          "--accept-codes with --only refuses to leave databases unrelabelled")
+    relabelled = copy.deepcopy(state["documents"])
+    relabelled["labels-help:volcano"]["sha256"] = "0" * 64
+    check(main_with(relabelled) == 0 and calls == [["volcanic-eruptions"]],
+          "an edited hazel.py label relabels without --accept-codes")
+    check(main_with(state["documents"], "--dry-run") == 0 and calls == [], "a dry run never runs")
+finally:
+    sync.UPSTREAM.write_bytes(saved_state)
+    sync.run, sync.documents, sync.app_bundle, sync.fetch.fetch_database = (
+        real_run, real_docs, real_bundle, real_fetch)
+    shutil.rmtree(wtmp2, ignore_errors=True)
 
 check(sync.version_label("2026-12-25T03:00:00Z") == "2026-12-25T030000Z",
       "archive labels keep the time of day and drop colons")

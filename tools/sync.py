@@ -15,18 +15,22 @@ availability of new" data, so the workflow runs monthly.
    hash with tools/upstream.json. Equal hash: the database is unchanged and
    nothing of it is rebuilt or uploaded.
 2. Check the code lists. Three sources, each fetched with fetch.py's backoff:
-   the API descriptors (hashed), the code lists inside each ISO record (its
-   MI_RangeElementDescription blocks, hashed apart from the rest of the
-   record), and the field help of the HazEL app (every label tools/hazel.py
-   quotes from it must still occur in the app's script bundle, ignoring
-   case; the bundle itself changes with every deploy, so it is not hashed).
-   A difference means NCEI changed a code list this catalog decodes: the run
+   the API descriptors (hashed), the lists tools/hazel.py quotes from an ISO
+   record (its MI_RangeElementDescription blocks of those names, hashed
+   apart from the rest of the record; a missing block changes the hash),
+   and the field help of the HazEL app (every label tools/hazel.py quotes
+   from it must still occur in the app's script bundle, ignoring case; the
+   bundle itself changes with every deploy, so it is not hashed). A
+   difference means NCEI changed a code list this catalog decodes: the run
    fails (exit 2) so the report job opens an issue. A person updates
-   tools/hazel.py and reruns with --accept-codes, which records the new
-   hashes and rebuilds every database that decodes a changed list, so its
-   labels follow. Any other change to an ISO record only needs new
-   file:size and file:checksum (changed=metadata). New code values are
-   caught by the build guards instead.
+   tools/hazel.py, then reruns; a changed descriptor or ISO list also needs
+   --accept-codes to record its new hash. Any other change to an ISO record
+   only needs new file:size and file:checksum (changed=metadata). New code
+   values are caught by the build guards instead.
+   The labels in tools/hazel.py are hashed too, per list: a changed label
+   rebuilds every database that decodes the list, records or not, so the
+   published labels and the styles that match them agree. A run with --only
+   refuses a code-list change that touches a database it leaves out.
 3. For each changed database: build it (tools/build_data.py --only, whose
    guards stop on an unknown field, an unknown code, or a style class that no
    longer occurs), download the GeoParquet the bucket serves, check it against
@@ -97,8 +101,9 @@ def digest(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
 
 
-def iso_code_lists(xml: bytes) -> list:
-    """Every MI_RangeElementDescription of an ISO record: name and code lines."""
+def iso_code_lists(xml: bytes, names=None) -> list:
+    """MI_RangeElementDescription blocks of an ISO record as [name, code
+    lines], all of them or only `names` (a missing name gives [name, None])."""
     try:
         tree = ET.fromstring(xml)
     except ET.ParseError as exc:
@@ -109,6 +114,24 @@ def iso_code_lists(xml: bytes) -> list:
         codes = [(r.findtext(f"{GCO}CharacterString") or "").strip()
                  for r in el.iter(f"{GCO}Record")]
         out.append([name.strip(), codes])
+    if names is None:
+        return out
+    found = {n: c for n, c in out}
+    return [[n, found.get(n)] for n in sorted(names)]
+
+
+def quoted_iso_names(iso: str) -> set[str]:
+    return {cl["iso_name"] for cl in CODE_LISTS if cl["source"] == f"iso:{iso}"}
+
+
+def label_documents() -> dict:
+    """A digest of each code list as tools/hazel.py decodes it."""
+    out = {}
+    for cl in CODE_LISTS:
+        body = {"codes": {str(k): v for k, v in cl["codes"].items()},
+                "undocumented": [str(u) for u in cl.get("undocumented", [])]}
+        out[f"labels-{cl['source']}-{cl.get('iso_name', '')}".rstrip("-")] = {
+            "source": cl["source"], "sha256": digest(body)}
     return out
 
 
@@ -134,33 +157,33 @@ def documents() -> dict:
     out = {}
     for iso in sorted({db["iso"] for db in hazel.DATABASES}):
         url = hazel.ISO.format(iso)
-        body = fetch.get(url, iso_parsed, timeout=120)
-        raw, lists = body
+        names = quoted_iso_names(iso)
+        raw, lists = fetch.get(url, lambda b: (b, iso_code_lists(b, names)), timeout=120)
         out[f"iso-{iso}"] = {"url": url, "content_length": len(raw),
                              "sha256": hashlib.sha256(raw).hexdigest()}
-        out[f"iso-codes-{iso}"] = {"url": url, "lists": len(lists), "sha256": digest(lists)}
+        if names:
+            out[f"iso-codes-{iso}"] = {"url": url, "lists": sorted(names),
+                                       "sha256": digest(lists)}
     for key in DESCRIPTOR_KEYS:
         url = hazel.DESCRIPTORS.format(key)
         # The descriptor's items, so paging fields cannot move the hash.
         items = fetch.get_json(url)["items"]
         out[f"descriptor-{key}"] = {"url": url, "sha256": digest(items)}
+    out.update(label_documents())
     return out
 
 
-def iso_parsed(raw: bytes) -> tuple[bytes, list]:
-    """Parse inside the retry loop, so a cut-short record is fetched again."""
-    return raw, iso_code_lists(raw)
-
-
-def compare_documents(old: dict, new: dict) -> tuple[list[str], list[str]]:
-    """(changed code lists, changed ISO records). A code list is a descriptor
-    or the code lists of an ISO record; the ISO record proper is the rest."""
+def compare_documents(old: dict, new: dict) -> tuple[list[str], list[str], list[str]]:
+    """(changed upstream code lists, changed ISO records, changed labels in
+    tools/hazel.py). The parse runs inside fetch.get's retry loop, so a
+    cut-short ISO record is fetched again."""
     changed = [k for k in new if old.get(k, {}).get("sha256") != new[k]["sha256"]]
     codes = [k for k in changed if k.startswith(("descriptor-", "iso-codes-"))]
-    return codes, [k for k in changed if k not in codes]
+    labels = [k for k in changed if k.startswith("labels-")]
+    return codes, [k for k in changed if k not in codes and k not in labels], labels
 
 
-def decoding(changed_keys: list[str]) -> list[str]:
+def decoding(changed_keys: list[str], docs: dict | None = None) -> list[str]:
     """The databases that decode a code list whose document changed."""
     sources = set()
     for k in changed_keys:
@@ -168,6 +191,8 @@ def decoding(changed_keys: list[str]) -> list[str]:
             sources.add(k[len("descriptor-"):])
         elif k.startswith("iso-codes-"):
             sources.add("iso:" + k[len("iso-codes-"):])
+        elif k.startswith("labels-"):
+            sources.add((docs or label_documents())[k]["source"])
     return [db["id"] for db in hazel.DATABASES
             if any(cl["source"] in sources for cl in db["codes"].values())]
 
@@ -250,9 +275,9 @@ def main() -> int:
     old = json.loads(UPSTREAM.read_text()) if UPSTREAM.exists() else {"databases": {},
                                                                        "documents": {}}
     docs = documents()
-    codes_changed, iso_changed = compare_documents(old["documents"], docs)
+    codes_changed, iso_changed, labels_changed = compare_documents(old["documents"], docs)
     if not old["documents"]:
-        codes_changed = []  # the first run has nothing to compare with
+        codes_changed = labels_changed = []  # the first run has nothing to compare with
     bundle_url, bundle = app_bundle()
     missing = help_labels_missing(bundle)
     if missing:
@@ -261,17 +286,21 @@ def main() -> int:
               "rerun.", file=sys.stderr)
         output(changed="false")
         return 2
-    relabel = []
+    relabel = decoding(codes_changed + labels_changed, docs)
+    outside = sorted(set(relabel) - set(only))
+    if outside:
+        raise SystemExit(f"a code-list change touches {outside}, which --only leaves out; "
+                         "rerun without --only so every database that decodes it is relabelled")
     if codes_changed and not args.accept_codes:
         print("NCEI changed a code list this catalog decodes: " + ", ".join(codes_changed) +
               ". Review tools/hazel.py against it, then rerun with --accept-codes.",
               file=sys.stderr)
         output(changed="false")
         return 2
-    if codes_changed:
-        relabel = [c for c in decoding(codes_changed) if c in only]
-        print(f"accepting the changed code lists {codes_changed}; relabelling {relabel or 'none'}")
-        iso_changed = iso_changed + codes_changed  # recorded even if nothing is rebuilt
+    if codes_changed or labels_changed:
+        print(f"code lists changed {codes_changed + labels_changed}; relabelling "
+              f"{relabel or 'none'}")
+        iso_changed = iso_changed + codes_changed + labels_changed  # recorded even if no rebuild
 
     raw = work / "raw"
     raw.mkdir(parents=True, exist_ok=True)

@@ -169,8 +169,13 @@ try:
     ok(marker.exists(), "an interrupted promotion leaves the marker")
     ok(f'"{bd.MARKER}"' in (ROOT / "tools" / "upload_data.py").read_text(),
        "tools/upload_data.py refuses a publish dir with the same marker")
+    sys.argv = ["build_data.py", "--work", str(work), "--only", "volcanic-eruptions"]
     bd.main()
-    ok(not marker.exists(), "a complete build clears the marker")
+    ok(json.loads(marker.read_text()) == ["earthquakes"],
+       "a build of another database keeps the interrupted one in the marker")
+    sys.argv = ["build_data.py", "--work", str(work), "--only", "earthquakes"]
+    bd.main()
+    ok(not marker.exists(), "rebuilding the interrupted database clears the marker")
     ok((work / "publish" / "earthquakes" / "earthquakes.pmtiles").read_text() == "pmtiles",
        "a complete build moves every file in")
 finally:

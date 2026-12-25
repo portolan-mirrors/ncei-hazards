@@ -275,6 +275,16 @@ def build_one(con, db: dict, raw: Path, out_dir: Path, tiles: bool = True) -> di
     return report
 
 
+def read_marker(marker: Path) -> set[str]:
+    """The ids an interrupted promotion left; every id if unreadable."""
+    if not marker.exists():
+        return set()
+    try:
+        return set(json.loads(marker.read_text()))
+    except ValueError:
+        return {d["id"] for d in hazel.DATABASES}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--work", type=Path, required=True)
@@ -300,11 +310,13 @@ def main() -> None:
             new[cid] = build_one(con, hazel.BY_ID[cid], work / "raw" / f"{cid}.json", staging)
         publish = work / "publish"
         publish.mkdir(parents=True, exist_ok=True)
-        # Files are moved in one at a time. The marker stays if the move or
-        # the report write stops part-way, and tools/upload_data.py refuses
-        # a publish dir that carries it, because it may mix two builds.
+        # Files are moved in one at a time. The marker lists the databases
+        # whose promotion has not completed; it stays if the move or the
+        # report write stops part-way, and tools/upload_data.py refuses a
+        # publish dir that carries it, because it may mix two builds.
         marker = publish / MARKER
-        marker.touch()
+        pending = read_marker(marker) | set(new)
+        marker.write_text(json.dumps(sorted(pending)) + "\n")
         for cid in new:
             dest = publish / cid
             dest.mkdir(parents=True, exist_ok=True)
@@ -314,7 +326,12 @@ def main() -> None:
         shutil.rmtree(staging, ignore_errors=True)
     report.update(new)
     REPORT.write_text(json.dumps(report, indent=1, default=str) + "\n")
-    marker.unlink()
+    left = pending - set(new)
+    if left:
+        marker.write_text(json.dumps(sorted(left)) + "\n")
+        print(f"{MARKER} still lists {sorted(left)}, interrupted earlier: rebuild them")
+    else:
+        marker.unlink()
     print(f"wrote {REPORT}")
 
 
