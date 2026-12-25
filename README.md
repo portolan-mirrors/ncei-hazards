@@ -60,7 +60,8 @@ The code in this repository is under the license in [LICENSE](LICENSE).
 ## How this mirror stays current
 
 HazEL has no edit date, ETag or change feed, so the [Sync workflow](.github/workflows/sync.yml)
-compares content. It runs on the 3rd of each month with no person or agent involved:
+compares content. It runs on the 3rd of each month with no person or agent involved
+(the 10th is a retry slot that runs only when the 3rd's run did not succeed):
 
 1. **Probe** (about 230 API pages of 200 records, two requests at a time, with
    backoff and a descriptive User-Agent): `tools/sync.py` fetches every database and
