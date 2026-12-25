@@ -125,8 +125,11 @@ LIMIT 10;
 - **Not a complete record.** NCEI warns that the reporting of large or destructive
   earthquakes "is not homogeneous in space or time, particularly for periods prior to the 1900s"
   ([NCEI](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/global-historical-data#uncertainty)).
-  The same written record underlies the tsunami and volcano tables, so counts per
-  century measure what was written down, not how often a hazard occurs.
+  NCEI adds that the same problems "also introduce uncertainties in the earthquake and
+  tsunami databases for events prior to the late 1800s" ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151)).
+  Do not read counts per century of earthquakes or tsunamis as how often they occur.
+  The volcano table lists significant events only; NCEI points to the Smithsonian
+  Global Volcanism Program for a complete list of eruptions.
 - **Erroneous entries are kept.** Tsunami events with `eventValidity = -1` are entries
   NCEI marks as erroneous; filter `eventValidity > 0` for real tsunamis.
 
