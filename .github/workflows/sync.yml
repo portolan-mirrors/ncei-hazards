@@ -61,10 +61,19 @@ jobs:
       actions: write
     outputs:
       changed: ${{ steps.sync.outputs.changed }}
+      sha: ${{ steps.base.outputs.sha }}
     steps:
+      # The branch tip when the job starts, not the event's commit, so a
+      # re-run or a queued sync sees every commit that landed before it,
+      # including an earlier sync's.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ github.ref }}
           persist-credentials: false
+
+      - name: Record the commit this run builds on
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
@@ -100,12 +109,16 @@ jobs:
             fi
           fi
 
+      # Always: the gates and the publisher, used by every path.
+      - name: Install the gates and the publisher
+        run: |
+          python -m pip install -r requirements.txt pillow pyflakes 'rashid>=0.5.2,<0.6.0'
+          npm install --global stac-node-validator@2.0.0
+
       - name: Install the build tools
         if: steps.slot.outputs.skip != 'true'
         run: |
-          python -m pip install -r requirements.txt pillow pyflakes 'rashid>=0.5.2,<0.6.0'
           python -m pip install uv && uv tool install --python 3.12 geoparquet-io==1.8.0
-          npm install --global stac-node-validator@2.0.0
           sudo apt-get update -q && sudo apt-get install -y -q build-essential libsqlite3-dev zlib1g-dev
           # v2.82.0 has no tag upstream (the newest tag is 2.79.0); pin its commit.
           git clone -q https://github.com/felt/tippecanoe /tmp/tippecanoe
@@ -223,13 +236,16 @@ jobs:
         if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'metadata'
         run: python3 tools/publish.py --confirm
 
-      # A quiet run still publishes catalog/ (publish.py skips unchanged
-      # files), so a merge whose queued publish was cancelled by this run
-      # reaches the bucket. Only from the tip of main, so an older checkout
-      # can never revert a newer merge.
+      # A quiet run, and a skipped retry slot, still publish catalog/
+      # (publish.py skips unchanged files), so a merge whose queued publish
+      # was cancelled by this run reaches the bucket. Only from the tip of
+      # main, so an older checkout can never revert a newer merge, and only
+      # after the same gates publish.yml runs.
       - name: Quiet month, check main's catalog is published
         id: quiet
-        if: steps.sync.outputs.changed == 'false' && inputs.dry_run != true
+        if: >-
+          inputs.dry_run != true &&
+          (steps.sync.outputs.changed == 'false' || steps.slot.outputs.skip == 'true')
         run: |
           git fetch -q origin main
           if [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
@@ -237,6 +253,12 @@ jobs:
           else
             echo "not the tip of main; leaving publishing to publish.yml"
           fi
+
+      - name: Quiet month, gate main's catalog
+        if: steps.quiet.outputs.publish == 'true'
+        env:
+          CI_LIGHT: "1"
+        run: python3 tests/run_all.py
 
       - name: Quiet month, point the publisher at the bucket
         if: steps.quiet.outputs.publish == 'true'
@@ -266,9 +288,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      # Full history, so the rebase onto a moved main works.
+      # The commit the sync built on, so the artifact's catalog/ replaces
+      # only what the sync saw; then rebase onto main. Full history, so the
+      # rebase works.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ needs.sync.outputs.sha }}
           fetch-depth: 0
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
