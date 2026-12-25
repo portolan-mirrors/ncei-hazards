@@ -6,7 +6,7 @@
 
 ## What the data describes
 
-This collection has 903 records (`table:row_count` in [collection.json](collection.json)), 0 of them with no location and a null geometry. The earliest is from 4360 BC and the latest from 2026-05-07. NCEI compiles the record from scientific and historical catalogs, agency reports, post-event surveys, journal articles and newspapers, and updates it "upon the availability of new" data ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G10147)). Only significant eruptions are listed, so it is a catalog of events with human consequences or great size, not a complete record of eruptions.
+This collection has 903 records (`table:row_count` in [collection.json](collection.json)), 0 of them with no location and a null geometry. The earliest is from 4360 BC and the latest from 2026-05-07. NCEI compiles the record from scientific and historical catalogs, agency reports, post-event surveys, journal articles and newspapers, and updates it "upon the availability of new" data ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G10147)). Only significant volcanic events are listed, most of them eruptions and some not (`eruption` false), so it is not a complete record of eruptions.
 
 Related collections:
 

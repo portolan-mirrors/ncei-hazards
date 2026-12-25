@@ -134,10 +134,11 @@ def era(year: int) -> str:
 
 # What each database counts, for the README; NCEI's selection criteria differ.
 SCOPE = {
-    "earthquakes": ("Only significant earthquakes are listed, so it is a catalog of events with "
-                    "human consequences or great size, not a complete instrumental record."),
-    "volcanic-eruptions": ("Only significant eruptions are listed, so it is a catalog of events "
-                           "with human consequences or great size, not a complete record of "
+    "earthquakes": ("Only significant earthquakes are listed (by the criteria above: deaths, "
+                    "damage, great magnitude or intensity, or a tsunami), so it is not a "
+                    "complete instrumental record."),
+    "volcanic-eruptions": ("Only significant volcanic events are listed, most of them eruptions "
+                           "and some not (`eruption` false), so it is not a complete record of "
                            "eruptions."),
     "tsunami-events": ("It lists reported tsunami sources whether or not they caused damage, "
                        "including seiches and entries NCEI marks as doubtful or erroneous; how "

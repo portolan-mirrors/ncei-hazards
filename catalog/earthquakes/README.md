@@ -6,7 +6,7 @@
 
 ## What the data describes
 
-This collection has 6,700 records (`table:row_count` in [collection.json](collection.json)), 63 of them with no location and a null geometry. The earliest is from 2150 BC and the latest from 2026-12-13. NCEI compiles the record from scientific and historical catalogs, agency reports, post-event surveys, journal articles and newspapers, and updates it "upon the availability of new" data ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G012153)). Only significant earthquakes are listed, so it is a catalog of events with human consequences or great size, not a complete instrumental record.
+This collection has 6,700 records (`table:row_count` in [collection.json](collection.json)), 63 of them with no location and a null geometry. The earliest is from 2150 BC and the latest from 2026-12-13. NCEI compiles the record from scientific and historical catalogs, agency reports, post-event surveys, journal articles and newspapers, and updates it "upon the availability of new" data ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G012153)). Only significant earthquakes are listed (by the criteria above: deaths, damage, great magnitude or intensity, or a tsunami), so it is not a complete instrumental record.
 
 Related collections:
 
