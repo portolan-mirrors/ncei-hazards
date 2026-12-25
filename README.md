@@ -1,97 +1,94 @@
-# Portolan Catalog Template
+# NOAA NCEI global historical hazard databases: Portolan mirror
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+A [Portolan](https://www.portolan-sdi.org/) catalog of the four global historical
+hazard databases that the [NOAA National Centers for Environmental Information (NCEI)](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes)
+and the World Data Service for Geophysics publish through [HazEL](https://www.ngdc.noaa.gov/hazel/):
+one GeoParquet of points per database, with PMTiles map tiles, data-driven styles,
+decoded code lists, and the cross-reference ids that join them.
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Catalog: <https://data.source.coop/portolan-mirrors/ncei-hazards/catalog.json>
+- Hosting page: <https://source.coop/portolan-mirrors/ncei-hazards>
+- Data browser: <https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ncei-hazards/catalog.json>
+- Request: [portolan-data#149](https://github.com/portolan-sdi/portolan-data/issues/149)
+- Contact: nissim@radiant.earth
 
-## Three kinds of file
-
-| Kind | Where | Example |
+| Collection | Database | DOI |
 |---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
+| `earthquakes` | NCEI/WDS Global Significant Earthquake Database | [10.7289/V5TD9V7K](https://doi.org/10.7289/V5TD9V7K) |
+| `tsunami-events` | NCEI/WDS Global Historical Tsunami Database, source events | [10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7) |
+| `tsunami-runups` | NCEI/WDS Global Historical Tsunami Database, runups | [10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7) |
+| `volcanic-eruptions` | NCEI/WDS Global Significant Volcanic Eruptions Database | [10.7289/V5JW8BSH](https://doi.org/10.7289/V5JW8BSH) |
 
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
+## Joining tsunamis to their source earthquakes
 
-## Layout
-
-| Path | What it is |
-|---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
-
-## Publish
-
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
+```sql
+SELECT t.id AS tsunami_id, t.year, t.locationName, t.causeCodeLabel, t.maxWaterHeight,
+       e.id AS earthquake_id, e.eqMagnitude, e.eqDepth, e.deathsTotal AS quake_deaths_total
+FROM read_parquet('https://data.source.coop/portolan-mirrors/ncei-hazards/tsunami-events/tsunami-events.parquet') t
+JOIN read_parquet('https://data.source.coop/portolan-mirrors/ncei-hazards/earthquakes/earthquakes.parquet') e
+  ON t.earthquakeEventId = e.id
+WHERE t.eventValidity = 4
+ORDER BY t.maxWaterHeight DESC NULLS LAST
+LIMIT 5;
 ```
 
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
+Result for the records synced on 2026-12-25:
 
-## Upload the data
+| tsunami_id | year | locationName | causeCodeLabel | maxWaterHeight | earthquake_id | eqMagnitude | eqDepth | quake_deaths_total |
+|---|---|---|---|---|---|---|---|---|
+| 1880 | 1958 | SE. ALASKA, AK | Earthquake and Landslide | 524.6 | 4167 | 7.8 | 35 | 5 |
+| 3018 | 1980 | WASHINGTON | Volcano and Landslide | 250.0 | 4876 | 5.2 | 4 | 61 |
+| 315 | 1674 | BANDA SEA | Earthquake and Landslide | 100.0 | 5983 | 6.8 | 40 | 2330 |
+| 3 | -1610 | THERA ISLAND (SANTORINI) | Volcano | 90.0 | 5877 | | | |
+| 551 | 1788 | SHUMAGIN ISLANDS, AK | Earthquake | 88.0 | 5927 | 8.0 | | |
 
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
-
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
-
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
-
-## Test
-
-```bash
-python3 tests/run_all.py
-```
-
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
-
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
-
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
-```
-
-## What this template does not decide
-
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
+The other joins (runups to events, eruptions to tsunamis and earthquakes) are in
+[catalog/AGENTS.md](catalog/AGENTS.md).
 
 ## License
 
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+The databases are works of the US Government. NCEI's ISO 19115 records state:
+"Access to this dataset is unrestricted." NOAA makes no warranty and accepts no
+liability for errors or omissions. Cite each database by its DOI, for example:
+
+> National Geophysical Data Center / World Data Service: NCEI/WDS Global Historical
+> Tsunami Database. NOAA National Centers for Environmental Information.
+> doi:10.7289/V5PN93H7 [access date]
+
+The code in this repository is under the license in [LICENSE](LICENSE).
+
+## How this mirror stays current
+
+HazEL has no edit date, ETag or change feed, so the [Sync workflow](.github/workflows/sync.yml)
+compares content. It runs on the 3rd of each month with no person or agent involved:
+
+1. **Probe** (about 230 API pages of 200 records, two requests at a time, with
+   backoff and a descriptive User-Agent): `tools/sync.py` fetches every database and
+   hashes its records independently of order. It also hashes NCEI's three ISO
+   records, the code lists the catalog quotes from them and from nine API
+   descriptors, and the labels in `tools/hazel.py`; it checks that the labels quoted
+   from the HazEL field help still appear in the HazEL app. Each hash is compared
+   with [`tools/upstream.json`](tools/upstream.json). In a quiet month the run stops
+   here and uploads nothing.
+2. **Rebuild only what changed**: each database whose records changed is rebuilt by
+   `tools/build_data.py`. Its guards stop the run on an API field the schema does not
+   describe, a code outside NCEI's list, or a style class that no longer occurs. The
+   GeoParquet the bucket serves is checked against its `file:checksum` and archived as
+   `versions/<previous sync>.parquet` (never overwritten). Then the archives, the new
+   data and the metadata are uploaded in that order with the portolan-mirrors org
+   OIDC role, and a separate job commits the new metadata. Unchanged databases are not
+   touched.
+3. **Changed code lists**: if NCEI changes a code list this catalog decodes, the run
+   fails and opens an issue. A person updates [`tools/hazel.py`](tools/hazel.py) and
+   runs Sync by hand with `accept_codes`, which rebuilds every database that decodes
+   the list. A label edited in `tools/hazel.py` is relabelled by the next run on its
+   own. Any other change to an ISO record only refreshes its checksum.
+
+The [Docs check](.github/workflows/docs-check.yml) runs every documented query and
+claim check against the bucket each week, runs rashid on the published catalog, and
+opens an issue when either fails.
+
+## Working on it
+
+See [AGENTS.md](AGENTS.md) for the generators, the rebuild commands and the publish
+path, and [docs/conformance.md](docs/conformance.md) for the validator gate.

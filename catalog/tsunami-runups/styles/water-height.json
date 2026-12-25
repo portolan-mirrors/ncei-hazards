@@ -1,0 +1,95 @@
+{
+ "version": 8,
+ "name": "Tsunami runup observations: Maximum water height at the location (m)",
+ "metadata": {
+  "portolan:collection": "tsunami-runups",
+  "description": "`runupHt` of each observation; grey dots have no height."
+ },
+ "sources": {
+  "tsunami-runups": {
+   "type": "vector",
+   "url": "pmtiles://../tsunami-runups.pmtiles",
+   "attribution": "NOAA NCEI / World Data Service"
+  }
+ },
+ "layers": [
+  {
+   "id": "water-height-no-value",
+   "type": "circle",
+   "source": "tsunami-runups",
+   "source-layer": "tsunami-runups",
+   "filter": [
+    "!",
+    [
+     "has",
+     "runupHt"
+    ]
+   ],
+   "paint": {
+    "circle-color": "#bdbdbd",
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     2.2,
+     4,
+     3.5,
+     8,
+     6
+    ],
+    "circle-opacity": 0.6
+   }
+  },
+  {
+   "id": "water-height",
+   "type": "circle",
+   "source": "tsunami-runups",
+   "source-layer": "tsunami-runups",
+   "filter": [
+    "has",
+    "runupHt"
+   ],
+   "paint": {
+    "circle-color": [
+     "step",
+     [
+      "get",
+      "runupHt"
+     ],
+     "#ffffcc",
+     0.5,
+     "#a1dab4",
+     1,
+     "#41b6c4",
+     3,
+     "#2c7fb8",
+     10,
+     "#253494"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     2.2,
+     4,
+     3.5,
+     8,
+     6
+    ],
+    "circle-opacity": 0.85,
+    "circle-stroke-color": "rgba(40,40,40,0.55)",
+    "circle-stroke-width": 0.4
+   }
+  }
+ ]
+}

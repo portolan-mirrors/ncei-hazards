@@ -1,0 +1,99 @@
+{
+ "version": 8,
+ "name": "Significant volcanic eruptions: Volcano type (GVP)",
+ "metadata": {
+  "portolan:collection": "volcanic-eruptions",
+  "description": "`morphology`, the volcano type: the six most common types; grey dots are the other types."
+ },
+ "sources": {
+  "volcanic-eruptions": {
+   "type": "vector",
+   "url": "pmtiles://../volcanic-eruptions.pmtiles",
+   "attribution": "NOAA NCEI / World Data Service"
+  }
+ },
+ "layers": [
+  {
+   "id": "volcano-type-no-value",
+   "type": "circle",
+   "source": "volcanic-eruptions",
+   "source-layer": "volcanic-eruptions",
+   "filter": [
+    "!",
+    [
+     "has",
+     "morphology"
+    ]
+   ],
+   "paint": {
+    "circle-color": "#bdbdbd",
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     2.2,
+     4,
+     3.5,
+     8,
+     6
+    ],
+    "circle-opacity": 0.6
+   }
+  },
+  {
+   "id": "volcano-type",
+   "type": "circle",
+   "source": "volcanic-eruptions",
+   "source-layer": "volcanic-eruptions",
+   "filter": [
+    "has",
+    "morphology"
+   ],
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "morphology"
+     ],
+     "Stratovolcano",
+     "#1b9e77",
+     "Complex volcano",
+     "#d95f02",
+     "Shield volcano",
+     "#7570b3",
+     "Caldera",
+     "#e7298a",
+     "Submarine volcano",
+     "#66a61e",
+     "Subglacial volcano",
+     "#e6ab02",
+     "#bdbdbd"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     2.2,
+     4,
+     3.5,
+     8,
+     6
+    ],
+    "circle-opacity": 0.85,
+    "circle-stroke-color": "rgba(40,40,40,0.55)",
+    "circle-stroke-width": 0.4
+   }
+  }
+ ]
+}

@@ -1,39 +1,103 @@
 {
-  "type": "Catalog",
-  "stac_version": "1.1.0",
-  "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
-  ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
-  "links": [
-    {
-      "rel": "root",
-      "href": "./catalog.json",
-      "type": "application/json"
-    },
-    {
-      "rel": "describedby",
-      "href": "./README.md",
-      "type": "text/markdown",
-      "title": "Catalog README"
-    },
-    {
-      "rel": "agents",
-      "href": "./AGENTS.md",
-      "type": "text/markdown",
-      "title": "Catalog agent guide"
-    },
-    {
-      "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
-      "title": "Source repository"
-    },
-    {
-      "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
-      "title": "Issue tracker"
-    }
-  ]
+ "type": "Catalog",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+ ],
+ "id": "ncei-hazards",
+ "title": "NOAA NCEI global historical hazard databases",
+ "description": "Mirror of the [NOAA NCEI](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes) global historical hazard databases: significant earthquakes, tsunami events, tsunami runups and significant volcanic eruptions, as GeoParquet points with PMTiles, decoded code lists and the cross-reference ids that join them. Paged from NCEI's [HazEL API](https://www.ngdc.noaa.gov/hazel/) each month. A US Government work with unrestricted access; cite each database by its DOI. Start with the [agent guide](AGENTS.md).",
+ "updated": "2026-12-25T03:35:57Z",
+ "links": [
+  {
+   "rel": "root",
+   "href": "./catalog.json",
+   "type": "application/json",
+   "title": "NOAA NCEI global historical hazard databases"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/ncei-hazards/catalog.json",
+   "type": "application/json",
+   "title": "NOAA NCEI global historical hazard databases"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Catalog README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Catalog agent guide"
+  },
+  {
+   "rel": "icon",
+   "href": "./_assets/icon.png",
+   "type": "image/png",
+   "title": "Seismogram over a wave (drawn for this mirror, not a NOAA logo)"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.ngdc.noaa.gov/hazel/",
+   "type": "text/html",
+   "title": "NCEI HazEL, the Hazardous Event Lookup (original source)"
+  },
+  {
+   "rel": "license",
+   "href": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151",
+   "type": "text/html",
+   "title": "NCEI metadata landing page: access and use constraints"
+  },
+  {
+   "rel": "child",
+   "href": "./earthquakes/collection.json",
+   "type": "application/json",
+   "title": "Global Significant Earthquake Database"
+  },
+  {
+   "rel": "child",
+   "href": "./tsunami-events/collection.json",
+   "type": "application/json",
+   "title": "Global Historical Tsunami Database: tsunami events"
+  },
+  {
+   "rel": "child",
+   "href": "./tsunami-runups/collection.json",
+   "type": "application/json",
+   "title": "Global Historical Tsunami Database: tsunami runups"
+  },
+  {
+   "rel": "child",
+   "href": "./volcanic-eruptions/collection.json",
+   "type": "application/json",
+   "title": "Global Significant Volcanic Eruptions Database"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ncei-hazards/catalog.json",
+   "type": "text/html",
+   "title": "NOAA NCEI global historical hazard databases in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/ncei-hazards",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/ncei-hazards/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/ncei-hazards",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
 }

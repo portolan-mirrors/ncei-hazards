@@ -1,0 +1,95 @@
+{
+ "version": 8,
+ "name": "Tsunami source events: Deaths, tsunami and source (NCEI description)",
+ "metadata": {
+  "portolan:collection": "tsunami-events",
+  "description": "NCEI's description of total deaths from the tsunami and its source; grey dots have none recorded."
+ },
+ "sources": {
+  "tsunami-events": {
+   "type": "vector",
+   "url": "pmtiles://../tsunami-events.pmtiles",
+   "attribution": "NOAA NCEI / World Data Service"
+  }
+ },
+ "layers": [
+  {
+   "id": "deaths-total-no-value",
+   "type": "circle",
+   "source": "tsunami-events",
+   "source-layer": "tsunami-events",
+   "filter": [
+    "!",
+    [
+     "has",
+     "deathsAmountOrderTotalLabel"
+    ]
+   ],
+   "paint": {
+    "circle-color": "#bdbdbd",
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     2.2,
+     4,
+     3.5,
+     8,
+     6
+    ],
+    "circle-opacity": 0.6
+   }
+  },
+  {
+   "id": "deaths-total",
+   "type": "circle",
+   "source": "tsunami-events",
+   "source-layer": "tsunami-events",
+   "filter": [
+    "has",
+    "deathsAmountOrderTotalLabel"
+   ],
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "deathsAmountOrderTotalLabel"
+     ],
+     "Few (~1 to 50 people)",
+     "#fcbba1",
+     "Some (~51 to 100 people)",
+     "#fb6a4a",
+     "Many (~101 to 1000 people)",
+     "#cb181d",
+     "Very Many (~1001 or more people)",
+     "#67000d",
+     "#bdbdbd"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     2.2,
+     4,
+     3.5,
+     8,
+     6
+    ],
+    "circle-opacity": 0.85,
+    "circle-stroke-color": "rgba(40,40,40,0.55)",
+    "circle-stroke-width": 0.4
+   }
+  }
+ ]
+}

@@ -1,32 +1,24 @@
-# Example Catalog
+# NOAA NCEI global historical hazard databases
 
-TODO(setup): replace this file. It is the front door to the published catalog,
-the page people land on at the public base URL. It is not the same document as
-the README in the repository root, which is never published.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ncei-hazards/catalog.json) · [Source repository](https://github.com/portolan-mirrors/ncei-hazards) · [Report a problem](https://github.com/portolan-mirrors/ncei-hazards/issues) · [Hosting repository](https://source.coop/portolan-mirrors/ncei-hazards)
 
-## What is here
+A Portolan mirror of the global historical hazard databases that the [NOAA National Centers for Environmental Information (NCEI)](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes) and the World Data Service for Geophysics compile: significant earthquakes, tsunami source events and their runup observations, and significant volcanic eruptions, back to the Bronze Age. NCEI serves them through its [HazEL](https://www.ngdc.noaa.gov/hazel/) search interface and API. Here each database is one GeoParquet of points with PMTiles map tiles, data-driven styles and decoded code lists, refreshed monthly.
 
-TODO(setup): the datasets, in one paragraph. Say what each collection covers,
-the area and the time range, and what a reader can do with it.
+The four tables are linked: a tsunami names its source earthquake and eruption, each runup names its tsunami, and earthquakes and eruptions name the tsunami they caused. The [agent guide](AGENTS.md) documents the joins with DuckDB recipes.
+
+| Collection | Id | Records | Span | DOI |
+|---|---|---|---|---|
+| [Global Significant Earthquake Database](earthquakes/README.md) | `earthquakes` | 6,700 | 2150 BC to 2026-12-13 | [doi:10.7289/V5TD9V7K](https://doi.org/10.7289/V5TD9V7K) |
+| [Global Historical Tsunami Database: tsunami events](tsunami-events/README.md) | `tsunami-events` | 3,146 | 2000 BC to 2026-11-30 | [doi:10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7) |
+| [Global Historical Tsunami Database: tsunami runups](tsunami-runups/README.md) | `tsunami-runups` | 35,177 | 2000 BC to 2026-11-30 | [doi:10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7) |
+| [Global Significant Volcanic Eruptions Database](volcanic-eruptions/README.md) | `volcanic-eruptions` | 903 | 4360 BC to 2026-05-07 | [doi:10.7289/V5JW8BSH](https://doi.org/10.7289/V5JW8BSH) |
+
+Record counts are `table:row_count` in each collection.json, regenerated at every sync.
 
 ## License
 
-TODO(setup): the SPDX identifier, or `other` with a link to the terms. Say who
-holds the rights and what a reuser has to attribute.
+US Government work, unrestricted access (NOAA NCEI). NCEI's ISO metadata for each database states "Access to this dataset is unrestricted." NCEI asks users to cite each database by its DOI; the citation is in each collection's README and in `sci:citation`.
 
-## Provenance
+## How this mirror stays current
 
-TODO(setup): where the data came from. Say whether this catalog is the official
-publication from the producing organization, or a mirror of someone else's data.
-If it is a mirror, link the upstream and say how often it syncs.
-
-## Access
-
-TODO(setup): one query someone can run without downloading anything, against a
-real published file. Run it before you paste it.
-
-```sql
--- Example shape. Replace the URL and the columns with your own.
-INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SELECT count(*) FROM 'https://example.invalid/prefix/collection/data.parquet';
-```
+A [scheduled workflow](https://github.com/portolan-mirrors/ncei-hazards/blob/main/.github/workflows/sync.yml) pages the API each month, rebuilds only the databases whose records changed, keeps the previous GeoParquet as an archive, and republishes. See the [repository README](https://github.com/portolan-mirrors/ncei-hazards#how-this-mirror-stays-current).

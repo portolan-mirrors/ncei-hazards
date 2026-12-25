@@ -1,0 +1,608 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+ ],
+ "id": "tsunami-events",
+ "title": "Global Historical Tsunami Database: tsunami events",
+ "description": "[NOAA National Centers for Environmental Information (NCEI)](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes): the NCEI/WDS Global Historical Tsunami Database: tsunami events ([doi:10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7)). Tsunami source events from 2000 BC to 2026-11-30 in the Atlantic, Indian and Pacific Oceans and the Mediterranean and Caribbean Seas. One point per source event, with the date, cause and validity of the source, tsunami magnitude and intensity, the maximum water height, the number of runups and the deaths, injuries, damage and houses destroyed and damaged by the tsunami alone and in total with its source, and the ids of the source earthquake and eruption. Paged from the [HazEL API](https://www.ngdc.noaa.gov/hazel/) into GeoParquet with values unchanged; each coded column gains a `Label` column decoded with NCEI's own code lists. Read the [agent guide](AGENTS.md) before you join or count.",
+ "license": "other",
+ "keywords": [
+  "natural hazards",
+  "NOAA",
+  "NCEI",
+  "World Data Service",
+  "HazEL",
+  "global",
+  "historical",
+  "tsunami source events"
+ ],
+ "providers": [
+  {
+   "name": "NOAA National Centers for Environmental Information (NCEI)",
+   "description": "Compiles and publishes the global historical hazard databases with the World Data Service for Geophysics.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Pages the HazEL API into GeoParquet and PMTiles, decodes the coded columns, writes the documentation and styles, and hosts the mirror on Source Cooperative. Values are copied unchanged.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/ncei-hazards",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "NOAA National Centers for Environmental Information (NCEI) / World Data Service",
+ "sci:doi": "10.7289/V5PN93H7",
+ "sci:citation": "National Geophysical Data Center / World Data Service: NCEI/WDS Global Historical Tsunami Database. NOAA National Centers for Environmental Information. doi:10.7289/V5PN93H7",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -179.971,
+     -69.417,
+     179.984,
+     78.37
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     null,
+     "2026-11-30T23:59:59Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T03:35:57Z",
+ "ncei:first_year": -2000,
+ "ncei:records_sha256": "df070eb871c8aec40d2d238b4c8a421b212a6288b9c1563eb39f486d7adb175d",
+ "processing_notes": "Paged from `https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events` (200 records a page, two requests at a time, retries with backoff) by `tools/fetch.py`. The fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (records with no or half a coordinate keep a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column and PMTiles (tippecanoe, zoom 0-9). The API has no edit date, so the monthly sync compares a hash of the records with the last build. Last data change: 2026-12-25T03:35:57Z.",
+ "assets": {
+  "data": {
+   "href": "./tsunami-events.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Tsunami source events, GeoParquet (points, every column)",
+   "description": "Every field of the HazEL API plus a decoded `Label` column per coded column. Hilbert-ordered, records without a location last, with a bbox covering column. See `table:columns` for each column.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 154990,
+   "file:checksum": "12202d9061049ae97ec19b5100d51ab391179878e0243379b844180a4f77f73b3826",
+   "table:primary_geometry": "geometry",
+   "table:row_count": 3146
+  },
+  "pmtiles": {
+   "href": "./tsunami-events.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Tsunami source events, PMTiles (layer: tsunami-events)",
+   "description": "Vector tiles, zoom 0 to 9, for the styles below. Every located record is in every zoom. Carries only `id`, `year`, `month`, `day`, `country`, `locationName`, `eventValidity`, `eventValidityLabel`, `causeCodeLabel`, `maxWaterHeight`, `numRunups`, `deathsTotal`, `deathsAmountOrderTotalLabel`, `earthquakeEventId`, `volcanoEventId`; query the GeoParquet for the rest.",
+   "roles": [
+    "visual"
+   ],
+   "file:size": 2281776,
+   "file:checksum": "12203ab59728ac414ecbfee2f5ab02553334524a9590f511366b63fa26386b6184f1",
+   "pmtiles:layers": [
+    "tsunami-events"
+   ]
+  },
+  "style-cause": {
+   "href": "./styles/cause.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Cause of the tsunami",
+   "description": "`causeCodeLabel`, NCEI's cause code of the source event. Classes: Earthquake, Questionable Earthquake, Earthquake and Landslide, Landslide, Volcano and Earthquake, Volcano, Earthquake and Landslide, Volcano, Volcano and Landslide, Meteorological, Explosion, Astronomical Tide, Unknown.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 1890,
+   "file:checksum": "1220791336d6df344e7a3e638ba61873fa7e1ded542080a665a5bd07f86f8fab5143"
+  },
+  "style-validity": {
+   "href": "./styles/validity.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Validity of the tsunami",
+   "description": "`eventValidityLabel`: how sure NCEI is that the event was a tsunami. Erroneous entries are kept in the database and shown here. Classes: Definite Tsunami, Probable Tsunami, Questionable Tsunami, Very Doubtful Tsunami, Event that only caused a seiche, Erroneous entry.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1755,
+   "file:checksum": "122026610efce30ff52fa8077b508a249bdcc1baff6f7b27a7f6c3ea5bbfb7b29532"
+  },
+  "style-max-water-height": {
+   "href": "./styles/max-water-height.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Maximum water height (m)",
+   "description": "`maxWaterHeight`, the highest water height of all the event's runups; grey dots have none. Classes: below 1, 1 to 3, 3 to 10, 10 to 30, 30 and more.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1551,
+   "file:checksum": "12208ead455eef9c565bca5374a2d1f9a6d216ebfe3faa9a724a43f0d0811225abc7"
+  },
+  "style-deaths-total": {
+   "href": "./styles/deaths-total.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Deaths, tsunami and source (NCEI description)",
+   "description": "NCEI's description of total deaths from the tsunami and its source; grey dots have none recorded. Classes: Few (~1 to 50 people), Some (~51 to 100 people), Many (~101 to 1000 people), Very Many (~1001 or more people).",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1716,
+   "file:checksum": "122073c9a5b40fbb1c608d0e968e210bbd8af96d7c4279c75494b8314578ae06d054"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "Tsunami source events: default style over a light basemap",
+   "description": "Render of the default style at the collection's extent.",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 280809,
+   "file:checksum": "1220c91c3ab4180e65a0e02a201da71b454ab5e125f8522c5f75d6208618cbaf86e9"
+  },
+  "iso-metadata": {
+   "href": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G02151/xml",
+   "type": "application/xml",
+   "title": "NCEI ISO 19115-2 metadata record G02151 (XML)",
+   "description": "NCEI's metadata record of the database: abstract, lineage, citation, access and use constraints, and the attribute definitions and code lists this catalog quotes.",
+   "roles": [
+    "metadata",
+    "iso-19115"
+   ],
+   "file:size": 132145,
+   "file:checksum": "12208222fe22c50c6fdcd8ce9b2185b1bc0b73f05eeefae002c3cb071d07dc311a34"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "NOAA NCEI global historical hazard databases"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "NOAA NCEI global historical hazard databases"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/ncei-hazards/tsunami-events/collection.json",
+   "type": "application/json",
+   "title": "Global Historical Tsunami Database: tsunami events"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/event-search",
+   "type": "text/html",
+   "title": "NCEI HazEL search page of the tsunami source events (original source)"
+  },
+  {
+   "rel": "license",
+   "href": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151",
+   "type": "text/html",
+   "title": "NCEI metadata landing page: access and use constraints ('Access to this dataset is unrestricted')"
+  },
+  {
+   "rel": "cite-as",
+   "href": "https://doi.org/10.7289/V5PN93H7",
+   "type": "text/html",
+   "title": "NCEI/WDS Global Historical Tsunami Database: tsunami events (DOI)"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./tsunami-events.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Tsunami source events, PMTiles (layer: tsunami-events)",
+   "pmtiles:layers": [
+    "tsunami-events"
+   ]
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ncei-hazards/tsunami-events/collection.json",
+   "type": "text/html",
+   "title": "Global Historical Tsunami Database: tsunami events in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/ncei-hazards",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/ncei-hazards/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/ncei-hazards",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  },
+  {
+   "rel": "related",
+   "href": "../earthquakes/collection.json",
+   "type": "application/json",
+   "title": "Significant earthquakes, joined on `earthquakeEventId`"
+  },
+  {
+   "rel": "related",
+   "href": "../volcanic-eruptions/collection.json",
+   "type": "application/json",
+   "title": "Significant volcanic eruptions, joined on `volcanoEventId`"
+  }
+ ],
+ "table:columns": [
+  {
+   "name": "id",
+   "type": "int32",
+   "description": "NCEI's id of the tsunami event (unique). Runups and the other databases point at it as `tsunamiEventId`."
+  },
+  {
+   "name": "year",
+   "type": "int32",
+   "description": "Year of the tsunami source event, UTC. Negative years are BC (-2150 is 2150 BC); there is no year 0 in the data."
+  },
+  {
+   "name": "month",
+   "type": "int32",
+   "description": "Month of the tsunami source event, 1 to 12, UTC. Null when unknown."
+  },
+  {
+   "name": "day",
+   "type": "int32",
+   "description": "Day of the month of the tsunami source event, UTC; the local date may differ by one day. Null when unknown."
+  },
+  {
+   "name": "hour",
+   "type": "int32",
+   "description": "Hour of the tsunami source event, 0 to 23, UTC. Null when unknown."
+  },
+  {
+   "name": "minute",
+   "type": "int32",
+   "description": "Minute of the tsunami source event, UTC. Null when unknown."
+  },
+  {
+   "name": "second",
+   "type": "float64",
+   "description": "Second of the tsunami source event, UTC. Null when unknown."
+  },
+  {
+   "name": "eventValidity",
+   "type": "int32",
+   "description": "Validity of the tsunami, -1 to 4 (decoded in `eventValidityLabel`). -1 marks an erroneous entry that NCEI keeps; filter `eventValidity > 0` for real tsunamis."
+  },
+  {
+   "name": "eventValidityLabel",
+   "type": "string",
+   "description": "`eventValidity` decoded with NCEI's wording from the HazEL API descriptor tsunami/validity. Null where `eventValidity` is null."
+  },
+  {
+   "name": "causeCode",
+   "type": "int32",
+   "description": "Cause of the tsunami, 0 to 11 (decoded in `causeCodeLabel`)."
+  },
+  {
+   "name": "causeCodeLabel",
+   "type": "string",
+   "description": "`causeCode` decoded with NCEI's wording from the HazEL API descriptor tsunami/causes. Null where `causeCode` is null."
+  },
+  {
+   "name": "earthquakeEventId",
+   "type": "int32",
+   "description": "The source earthquake: `id` in earthquakes. Null when the source was not a significant earthquake in NCEI's database."
+  },
+  {
+   "name": "volcanoEventId",
+   "type": "int32",
+   "description": "The source eruption: `id` in volcanic-eruptions. Null when none."
+  },
+  {
+   "name": "eqMagnitude",
+   "type": "float64",
+   "description": "Magnitude of the source earthquake as stored with the tsunami event. It can differ from `eqMagnitude` of the linked earthquake record; see AGENTS.md."
+  },
+  {
+   "name": "eqDepth",
+   "type": "int32",
+   "description": "Focal depth of the source earthquake in kilometres."
+  },
+  {
+   "name": "country",
+   "type": "string",
+   "description": "Country where the tsunami source occurred."
+  },
+  {
+   "name": "area",
+   "type": "string",
+   "description": "State, province or prefecture of the tsunami source."
+  },
+  {
+   "name": "locationName",
+   "type": "string",
+   "description": "Location of the source. Approximate: before 1900 it is the place of the maximum effects."
+  },
+  {
+   "name": "regionCode",
+   "type": "int32",
+   "description": "NCEI tsunami region code (decoded in `regionCodeLabel`)."
+  },
+  {
+   "name": "regionCodeLabel",
+   "type": "string",
+   "description": "`regionCode` decoded with NCEI's wording from the HazEL API descriptor tsunami/regions. Null where `regionCode` is null."
+  },
+  {
+   "name": "maxWaterHeight",
+   "type": "float64",
+   "description": "Maximum water height above sea level of all runups of the event, in metres. For a tide gauge, half of the maximum wave height minus the normal tide."
+  },
+  {
+   "name": "numRunups",
+   "type": "int32",
+   "description": "Number of runups of this event in tsunami-runups."
+  },
+  {
+   "name": "numDeposits",
+   "type": "int32",
+   "description": "Number of records of this event in NCEI's tsunami deposits database (not mirrored here)."
+  },
+  {
+   "name": "tsMtAbe",
+   "type": "float64",
+   "description": "Tsunami magnitude Mt of Abe (1979, 1981)."
+  },
+  {
+   "name": "tsMtIi",
+   "type": "float64",
+   "description": "Tsunami magnitude of Iida and others (1967), M = log2(h), h the maximum runup height."
+  },
+  {
+   "name": "tsIntensity",
+   "type": "float64",
+   "description": "Tsunami intensity of Soloviev and Go (1974), I = log2(2^(1/2) * h), h the maximum runup height."
+  },
+  {
+   "name": "warningStatusId",
+   "type": "int32",
+   "description": "Tsunami warning status, -1 to 4 (decoded in `warningStatusIdLabel`). Null for most events."
+  },
+  {
+   "name": "warningStatusIdLabel",
+   "type": "string",
+   "description": "`warningStatusId` decoded with NCEI's wording from the HazEL tsunami event search, field help. Null where `warningStatusId` is null."
+  },
+  {
+   "name": "oceanicTsunami",
+   "type": "boolean",
+   "description": "True when the tsunami originated in an ocean body, false for a disturbance in an inland river or lake."
+  },
+  {
+   "name": "deaths",
+   "type": "int32",
+   "description": "Number of deaths from the tsunami. Null when not reported."
+  },
+  {
+   "name": "deathsAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of deaths from the tsunami, coded 0-4 on NCEI's people scale (decoded in the next column). Given when only a description such as 'few' or 'many' was found, and also added for search when the number is known."
+  },
+  {
+   "name": "deathsAmountOrderLabel",
+   "type": "string",
+   "description": "`deathsAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `deathsAmountOrder` is null."
+  },
+  {
+   "name": "missing",
+   "type": "int32",
+   "description": "Number of people missing from the tsunami."
+  },
+  {
+   "name": "missingAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of people missing from the tsunami, coded 0-4 on NCEI's people scale."
+  },
+  {
+   "name": "missingAmountOrderLabel",
+   "type": "string",
+   "description": "`missingAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `missingAmountOrder` is null."
+  },
+  {
+   "name": "injuries",
+   "type": "int32",
+   "description": "Number of injuries from the tsunami."
+  },
+  {
+   "name": "injuriesAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of injuries from the tsunami, coded 0-4 on NCEI's people scale."
+  },
+  {
+   "name": "injuriesAmountOrderLabel",
+   "type": "string",
+   "description": "`injuriesAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `injuriesAmountOrder` is null."
+  },
+  {
+   "name": "damageMillionsDollars",
+   "type": "float64",
+   "description": "Damage from the tsunami in millions of US dollars at the time of the event (multiply by 1,000,000; not adjusted for inflation; foreign currency converted with the exchange rate of the time)."
+  },
+  {
+   "name": "damageAmountOrder",
+   "type": "int32",
+   "description": "Description of the damage from the tsunami, coded 0-4 on NCEI's damage scale (1990 dollars, decoded in the next column). NCEI: LIMITED is synonymous with slight, minor and light; SEVERE with major, extensive and heavy; EXTREME with catastrophic."
+  },
+  {
+   "name": "damageAmountOrderLabel",
+   "type": "string",
+   "description": "`damageAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/damage. Null where `damageAmountOrder` is null."
+  },
+  {
+   "name": "housesDestroyed",
+   "type": "int32",
+   "description": "Number of houses destroyed from the tsunami."
+  },
+  {
+   "name": "housesDestroyedAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of houses destroyed from the tsunami, coded 0-4 on NCEI's houses scale."
+  },
+  {
+   "name": "housesDestroyedAmountOrderLabel",
+   "type": "string",
+   "description": "`housesDestroyedAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/houses. Null where `housesDestroyedAmountOrder` is null."
+  },
+  {
+   "name": "housesDamaged",
+   "type": "int32",
+   "description": "Number of houses damaged from the tsunami."
+  },
+  {
+   "name": "housesDamagedAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of houses damaged from the tsunami, coded 0-4 on NCEI's houses scale."
+  },
+  {
+   "name": "housesDamagedAmountOrderLabel",
+   "type": "string",
+   "description": "`housesDamagedAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/houses. Null where `housesDamagedAmountOrder` is null."
+  },
+  {
+   "name": "deathsTotal",
+   "type": "int32",
+   "description": "Number of deaths in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group. Null when not reported."
+  },
+  {
+   "name": "deathsAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of deaths in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group, coded 0-4 on NCEI's people scale (decoded in the next column). Given when only a description such as 'few' or 'many' was found, and also added for search when the number is known."
+  },
+  {
+   "name": "deathsAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`deathsAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `deathsAmountOrderTotal` is null."
+  },
+  {
+   "name": "missingTotal",
+   "type": "int32",
+   "description": "Number of people missing in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group."
+  },
+  {
+   "name": "missingAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of people missing in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group, coded 0-4 on NCEI's people scale."
+  },
+  {
+   "name": "missingAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`missingAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `missingAmountOrderTotal` is null."
+  },
+  {
+   "name": "injuriesTotal",
+   "type": "int32",
+   "description": "Number of injuries in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group."
+  },
+  {
+   "name": "injuriesAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of injuries in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group, coded 0-4 on NCEI's people scale."
+  },
+  {
+   "name": "injuriesAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`injuriesAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `injuriesAmountOrderTotal` is null."
+  },
+  {
+   "name": "damageMillionsDollarsTotal",
+   "type": "float64",
+   "description": "Damage in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group in millions of US dollars at the time of the event (multiply by 1,000,000; not adjusted for inflation; foreign currency converted with the exchange rate of the time)."
+  },
+  {
+   "name": "damageAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the damage in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group, coded 0-4 on NCEI's damage scale (1990 dollars, decoded in the next column). NCEI: LIMITED is synonymous with slight, minor and light; SEVERE with major, extensive and heavy; EXTREME with catastrophic."
+  },
+  {
+   "name": "damageAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`damageAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/damage. Null where `damageAmountOrderTotal` is null."
+  },
+  {
+   "name": "housesDestroyedTotal",
+   "type": "int32",
+   "description": "Number of houses destroyed in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group."
+  },
+  {
+   "name": "housesDestroyedAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of houses destroyed in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group, coded 0-4 on NCEI's houses scale."
+  },
+  {
+   "name": "housesDestroyedAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`housesDestroyedAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/houses. Null where `housesDestroyedAmountOrderTotal` is null."
+  },
+  {
+   "name": "housesDamagedTotal",
+   "type": "int32",
+   "description": "Number of houses damaged in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group."
+  },
+  {
+   "name": "housesDamagedAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of houses damaged in total: the tsunami and its source event, NCEI's 'Total Effects (Tsunami and Source)' group, coded 0-4 on NCEI's houses scale."
+  },
+  {
+   "name": "housesDamagedAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`housesDamagedAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/houses. Null where `housesDamagedAmountOrderTotal` is null."
+  },
+  {
+   "name": "publish",
+   "type": "boolean",
+   "description": "NCEI editorial flag. NCEI does not document it; the API serves the record either way."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Point at the published latitude and longitude, WKB, OGC:CRS84 (longitude, latitude in degrees). Null when NCEI gives no location or only one of the two coordinates."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Bounding box of the point (GeoParquet 1.1 covering), for bbox-filtered reads. Null with the geometry."
+  }
+ ],
+ "table:row_count": 3146
+}

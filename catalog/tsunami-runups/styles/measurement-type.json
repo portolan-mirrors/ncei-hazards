@@ -1,0 +1,107 @@
+{
+ "version": 8,
+ "name": "Tsunami runup observations: Type of measurement",
+ "metadata": {
+  "portolan:collection": "tsunami-runups",
+  "description": "`typeMeasurementIdLabel`: eyewitness, tide gauge, deep-ocean gauge or a post-tsunami survey measure. Codes -1 and 0, which NCEI does not list, draw grey."
+ },
+ "sources": {
+  "tsunami-runups": {
+   "type": "vector",
+   "url": "pmtiles://../tsunami-runups.pmtiles",
+   "attribution": "NOAA NCEI / World Data Service"
+  }
+ },
+ "layers": [
+  {
+   "id": "measurement-type-no-value",
+   "type": "circle",
+   "source": "tsunami-runups",
+   "source-layer": "tsunami-runups",
+   "filter": [
+    "!",
+    [
+     "has",
+     "typeMeasurementIdLabel"
+    ]
+   ],
+   "paint": {
+    "circle-color": "#bdbdbd",
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     2.2,
+     4,
+     3.5,
+     8,
+     6
+    ],
+    "circle-opacity": 0.6
+   }
+  },
+  {
+   "id": "measurement-type",
+   "type": "circle",
+   "source": "tsunami-runups",
+   "source-layer": "tsunami-runups",
+   "filter": [
+    "has",
+    "typeMeasurementIdLabel"
+   ],
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "typeMeasurementIdLabel"
+     ],
+     "Eyewitness measurement",
+     "#e41a1c",
+     "Tide-gauge measurement",
+     "#377eb8",
+     "Deep ocean gauge",
+     "#4daf4a",
+     "Water height, Post-tsunami survey measurement",
+     "#984ea3",
+     "Runup Height, Post-tsunami survey measurement",
+     "#ff7f00",
+     "Flow Depth, Post-tsunami survey measurement",
+     "#a65628",
+     "Water height in harbor, Post-tsunami survey measurement",
+     "#f781bf",
+     "Splash mark, Post-tsunami survey measurement",
+     "#ffff33",
+     "Seiche",
+     "#999999",
+     "Atmospheric Wave",
+     "#66c2a5",
+     "#bdbdbd"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     2.2,
+     4,
+     3.5,
+     8,
+     6
+    ],
+    "circle-opacity": 0.85,
+    "circle-stroke-color": "rgba(40,40,40,0.55)",
+    "circle-stroke-width": 0.4
+   }
+  }
+ ]
+}

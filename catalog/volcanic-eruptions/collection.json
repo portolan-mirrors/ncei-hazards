@@ -1,0 +1,532 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+ ],
+ "id": "volcanic-eruptions",
+ "title": "Global Significant Volcanic Eruptions Database",
+ "description": "[NOAA National Centers for Environmental Information (NCEI)](https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes): the NCEI/WDS Global Significant Volcanic Eruptions Database ([doi:10.7289/V5JW8BSH](https://doi.org/10.7289/V5JW8BSH)). Volcanic eruptions from 4360 BC to 2026-05-07 that NCEI classes as significant, plus significant volcanic events that were not eruptions. One point per event at the volcano, with the date, the volcano's GVP number, type and last-eruption class, the Volcanic Explosivity Index, the agents of the fatalities, the deaths, injuries, damage and houses destroyed by the eruption alone and in total with its tsunami and earthquake, and the ids of the linked tsunami and earthquake. Paged from the [HazEL API](https://www.ngdc.noaa.gov/hazel/) into GeoParquet with values unchanged; each coded column gains a `Label` column decoded with NCEI's own code lists. Read the [agent guide](AGENTS.md) before you join or count.",
+ "license": "other",
+ "keywords": [
+  "natural hazards",
+  "NOAA",
+  "NCEI",
+  "World Data Service",
+  "HazEL",
+  "global",
+  "historical",
+  "significant volcanic eruptions"
+ ],
+ "providers": [
+  {
+   "name": "NOAA National Centers for Environmental Information (NCEI)",
+   "description": "Compiles and publishes the global historical hazard databases with the World Data Service for Geophysics.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Pages the HazEL API into GeoParquet and PMTiles, decodes the coded columns, writes the documentation and styles, and hosts the mirror on Source Cooperative. Values are copied unchanged.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/ncei-hazards",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "NOAA National Centers for Environmental Information (NCEI) / World Data Service",
+ "sci:doi": "10.7289/V5JW8BSH",
+ "sci:citation": "National Geophysical Data Center / World Data Service (NGDC/WDS): NCEI/WDS Global Significant Volcanic Eruptions Database. NOAA National Centers for Environmental Information. doi:10.7289/V5JW8BSH",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -178.475,
+     -62.957,
+     177.18,
+     65.715
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     null,
+     "2026-05-07T23:59:59Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T03:35:57Z",
+ "ncei:first_year": -4360,
+ "ncei:records_sha256": "82f655adadf017547aeae67d803ebcafc3d024cb7e25e61a36c466522a9f071b",
+ "processing_notes": "Paged from `https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/volcanoes` (200 records a page, two requests at a time, retries with backoff) by `tools/fetch.py`. The fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (records with no or half a coordinate keep a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column and PMTiles (tippecanoe, zoom 0-9). The API has no edit date, so the monthly sync compares a hash of the records with the last build. Last data change: 2026-12-25T03:35:57Z.",
+ "assets": {
+  "data": {
+   "href": "./volcanic-eruptions.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Significant volcanic eruptions, GeoParquet (points, every column)",
+   "description": "Every field of the HazEL API plus a decoded `Label` column per coded column. Hilbert-ordered, records without a location last, with a bbox covering column. See `table:columns` for each column.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 51752,
+   "file:checksum": "122016f409ff2cdb106ecc3f28c8c40ab5dbe4c8b5cd9882b30dd9666e22586f21de",
+   "table:primary_geometry": "geometry",
+   "table:row_count": 903
+  },
+  "pmtiles": {
+   "href": "./volcanic-eruptions.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Significant volcanic eruptions, PMTiles (layer: volcanic-eruptions)",
+   "description": "Vector tiles, zoom 0 to 9, for the styles below. Every located record is in every zoom. Carries only `id`, `year`, `month`, `day`, `name`, `country`, `morphology`, `vei`, `eruption`, `deathsTotal`, `deathsAmountOrderTotalLabel`, `agentLabel`, `tsunamiEventId`, `earthquakeEventId`; query the GeoParquet for the rest.",
+   "roles": [
+    "visual"
+   ],
+   "file:size": 608913,
+   "file:checksum": "122084c55e722d44d421c08b5105ee7f0a447e4f1bab893eba453896b00d5de06798",
+   "pmtiles:layers": [
+    "volcanic-eruptions"
+   ]
+  },
+  "style-vei": {
+   "href": "./styles/vei.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Volcanic Explosivity Index (VEI)",
+   "description": "`vei` of each event, 0 (non-explosive) to 7 in the data; grey dots have no VEI. Classes: 0, 1, 2, 3, 4, 5, 6, 7.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 1621,
+   "file:checksum": "1220f64eb260fe9a64d0a0f01e1e6535abc9e13b41bf403398d4158d5ef88bc92007"
+  },
+  "style-deaths-total": {
+   "href": "./styles/deaths-total.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Deaths, total effects (NCEI description)",
+   "description": "NCEI's description of total deaths (eruption plus tsunami and earthquake); grey dots have none recorded. Classes: Few (~1 to 50 people), Some (~51 to 100 people), Many (~101 to 1000 people), Very Many (~1001 or more people).",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1755,
+   "file:checksum": "12204acb51080887a23281c82d6db796a9f7d05fe146be50d21a99637d9f5980754c"
+  },
+  "style-volcano-type": {
+   "href": "./styles/volcano-type.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Volcano type (GVP)",
+   "description": "`morphology`, the volcano type: the six most common types; grey dots are the other types. Classes: Stratovolcano, Complex volcano, Shield volcano, Caldera, Submarine volcano, Subglacial volcano.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1698,
+   "file:checksum": "1220617af2a87f09be7895a49ec9771e0a573aecd82fc67cd74b68cf7e50a3f65cda"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "Significant volcanic eruptions: default style over a light basemap",
+   "description": "Render of the default style at the collection's extent.",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 229875,
+   "file:checksum": "1220cadfc9898595eb19420e0d73b12beba1937121820247dafde08ea38a76c7dde8"
+  },
+  "iso-metadata": {
+   "href": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G10147/xml",
+   "type": "application/xml",
+   "title": "NCEI ISO 19115-2 metadata record G10147 (XML)",
+   "description": "NCEI's metadata record of the database: abstract, lineage, citation, access and use constraints, and the attribute definitions and code lists this catalog quotes.",
+   "roles": [
+    "metadata",
+    "iso-19115"
+   ],
+   "file:size": 89929,
+   "file:checksum": "1220af5bc3e0790321f0caaf7583c49063dfce14e1ffce19b3239a4c9d5f1bdaeea2"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "NOAA NCEI global historical hazard databases"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "NOAA NCEI global historical hazard databases"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/ncei-hazards/volcanic-eruptions/collection.json",
+   "type": "application/json",
+   "title": "Global Significant Volcanic Eruptions Database"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.ngdc.noaa.gov/hazel/view/hazards/volcano/event-search",
+   "type": "text/html",
+   "title": "NCEI HazEL search page of the significant volcanic eruptions (original source)"
+  },
+  {
+   "rel": "license",
+   "href": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G10147",
+   "type": "text/html",
+   "title": "NCEI metadata landing page: access and use constraints ('Access to this dataset is unrestricted')"
+  },
+  {
+   "rel": "cite-as",
+   "href": "https://doi.org/10.7289/V5JW8BSH",
+   "type": "text/html",
+   "title": "NCEI/WDS Global Significant Volcanic Eruptions Database (DOI)"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./volcanic-eruptions.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Significant volcanic eruptions, PMTiles (layer: volcanic-eruptions)",
+   "pmtiles:layers": [
+    "volcanic-eruptions"
+   ]
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/ncei-hazards/volcanic-eruptions/collection.json",
+   "type": "text/html",
+   "title": "Global Significant Volcanic Eruptions Database in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/ncei-hazards",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/ncei-hazards/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/ncei-hazards",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  },
+  {
+   "rel": "related",
+   "href": "../tsunami-events/collection.json",
+   "type": "application/json",
+   "title": "Tsunami source events, joined on `tsunamiEventId`"
+  },
+  {
+   "rel": "related",
+   "href": "../earthquakes/collection.json",
+   "type": "application/json",
+   "title": "Significant earthquakes, joined on `earthquakeEventId`"
+  }
+ ],
+ "table:columns": [
+  {
+   "name": "id",
+   "type": "int32",
+   "description": "NCEI's id of the volcanic event (unique). Other databases point at it as `volcanoEventId`."
+  },
+  {
+   "name": "year",
+   "type": "int32",
+   "description": "Year of the event. Negative years are BC."
+  },
+  {
+   "name": "month",
+   "type": "int32",
+   "description": "Month of the event, 1 to 12. Null when unknown."
+  },
+  {
+   "name": "day",
+   "type": "int32",
+   "description": "Day of the month of the event. Null when unknown. Where available the date is the peak of activity, such as the day of the deaths, damage, tsunami or earthquake."
+  },
+  {
+   "name": "tsunamiEventId",
+   "type": "int32",
+   "description": "The tsunami this eruption caused: `id` in tsunami-events."
+  },
+  {
+   "name": "earthquakeEventId",
+   "type": "int32",
+   "description": "The significant earthquake that occurred with the eruption: `id` in earthquakes."
+  },
+  {
+   "name": "volcanoLocationId",
+   "type": "int32",
+   "description": "NCEI's id of the volcano in its volcano locations database. Several eruptions of one volcano share it."
+  },
+  {
+   "name": "volcanoLocationNewNum",
+   "type": "int32",
+   "description": "Volcano Number of the Smithsonian Global Volcanism Program (GVP), its permanent unique identifier for the volcano."
+  },
+  {
+   "name": "volcanoLocationNum",
+   "type": "string",
+   "description": "Previous volcano number of the Catalog of Active Volcanoes of the World: region, subregion, then volcano after the hyphen. Retired on 2013-09-30."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "description": "Volcano name."
+  },
+  {
+   "name": "location",
+   "type": "string",
+   "description": "Location of the volcano (region or island)."
+  },
+  {
+   "name": "country",
+   "type": "string",
+   "description": "Country in which the volcano is located."
+  },
+  {
+   "name": "elevation",
+   "type": "int32",
+   "description": "Elevation of the volcano above mean sea level, in metres; negative for a submarine volcano."
+  },
+  {
+   "name": "morphology",
+   "type": "string",
+   "description": "Volcano type as listed by the Smithsonian Global Volcanism Program."
+  },
+  {
+   "name": "status",
+   "type": "string",
+   "description": "Volcano status as listed by the Smithsonian Global Volcanism Program (how the Holocene activity is known, e.g. Historical, Radiocarbon)."
+  },
+  {
+   "name": "timeErupt",
+   "type": "string",
+   "description": "Date class of the volcano's last known eruption, from the GVP (decoded in `timeEruptLabel`). D1 is 1964 or later."
+  },
+  {
+   "name": "timeEruptLabel",
+   "type": "string",
+   "description": "`timeErupt` decoded with NCEI's wording from the HazEL volcano search, field help. Null where `timeErupt` is null."
+  },
+  {
+   "name": "vei",
+   "type": "int32",
+   "description": "Volcanic Explosivity Index, 0 to 8 (Newhall and Self 1982), based mainly on the erupted mass or volume. Historic eruptions that were explosive with no other information get a default VEI of 2."
+  },
+  {
+   "name": "agent",
+   "type": "string",
+   "description": "Agents that caused the fatalities, comma-separated codes after Simkin and Siebert 1994 (decoded in `agentLabel`)."
+  },
+  {
+   "name": "agentLabel",
+   "type": "string",
+   "description": "`agent` decoded with NCEI's wording from the HazEL API descriptor volcano/agents. Several codes are joined with '; '. Codes not in NCEI's list are kept as 'Undocumented code <n>'. Null where `agent` is null."
+  },
+  {
+   "name": "significant",
+   "type": "boolean",
+   "description": "NCEI flag. NCEI does not document it; true in every record so far."
+  },
+  {
+   "name": "eruption",
+   "type": "boolean",
+   "description": "True for an eruption as the GVP defines it (explosive ejection of fragmental material, effusion of molten lava, or both). False for a significant volcanic event, such as deaths or damage, that was not an eruption."
+  },
+  {
+   "name": "deaths",
+   "type": "int32",
+   "description": "Number of deaths from the eruption. Null when not reported."
+  },
+  {
+   "name": "deathsAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of deaths from the eruption, coded 0-4 on NCEI's people scale (decoded in the next column). Given when only a description such as 'few' or 'many' was found, and also added for search when the number is known."
+  },
+  {
+   "name": "deathsAmountOrderLabel",
+   "type": "string",
+   "description": "`deathsAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `deathsAmountOrder` is null."
+  },
+  {
+   "name": "missing",
+   "type": "int32",
+   "description": "Number of people missing from the eruption."
+  },
+  {
+   "name": "missingAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of people missing from the eruption, coded 0-4 on NCEI's people scale."
+  },
+  {
+   "name": "missingAmountOrderLabel",
+   "type": "string",
+   "description": "`missingAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `missingAmountOrder` is null."
+  },
+  {
+   "name": "injuries",
+   "type": "int32",
+   "description": "Number of injuries from the eruption."
+  },
+  {
+   "name": "injuriesAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of injuries from the eruption, coded 0-4 on NCEI's people scale."
+  },
+  {
+   "name": "injuriesAmountOrderLabel",
+   "type": "string",
+   "description": "`injuriesAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `injuriesAmountOrder` is null."
+  },
+  {
+   "name": "damageMillionsDollars",
+   "type": "float64",
+   "description": "Damage from the eruption in millions of US dollars at the time of the event (multiply by 1,000,000; not adjusted for inflation; foreign currency converted with the exchange rate of the time)."
+  },
+  {
+   "name": "damageAmountOrder",
+   "type": "int32",
+   "description": "Description of the damage from the eruption, coded 0-4 on NCEI's damage scale (1990 dollars, decoded in the next column). NCEI: LIMITED is synonymous with slight, minor and light; SEVERE with major, extensive and heavy; EXTREME with catastrophic."
+  },
+  {
+   "name": "damageAmountOrderLabel",
+   "type": "string",
+   "description": "`damageAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/damage. Null where `damageAmountOrder` is null."
+  },
+  {
+   "name": "housesDestroyed",
+   "type": "int32",
+   "description": "Number of houses destroyed from the eruption."
+  },
+  {
+   "name": "housesDestroyedAmountOrder",
+   "type": "int32",
+   "description": "Description of the number of houses destroyed from the eruption, coded 0-4 on NCEI's houses scale."
+  },
+  {
+   "name": "housesDestroyedAmountOrderLabel",
+   "type": "string",
+   "description": "`housesDestroyedAmountOrder` decoded with NCEI's wording from the HazEL API descriptor effect/houses. Null where `housesDestroyedAmountOrder` is null."
+  },
+  {
+   "name": "deathsTotal",
+   "type": "int32",
+   "description": "Number of deaths in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group. Null when not reported."
+  },
+  {
+   "name": "deathsAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of deaths in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group, coded 0-4 on NCEI's people scale (decoded in the next column). Given when only a description such as 'few' or 'many' was found, and also added for search when the number is known."
+  },
+  {
+   "name": "deathsAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`deathsAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `deathsAmountOrderTotal` is null."
+  },
+  {
+   "name": "missingTotal",
+   "type": "int32",
+   "description": "Number of people missing in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group."
+  },
+  {
+   "name": "missingAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of people missing in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group, coded 0-4 on NCEI's people scale."
+  },
+  {
+   "name": "missingAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`missingAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `missingAmountOrderTotal` is null."
+  },
+  {
+   "name": "injuriesTotal",
+   "type": "int32",
+   "description": "Number of injuries in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group."
+  },
+  {
+   "name": "injuriesAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of injuries in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group, coded 0-4 on NCEI's people scale."
+  },
+  {
+   "name": "injuriesAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`injuriesAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/people. Null where `injuriesAmountOrderTotal` is null."
+  },
+  {
+   "name": "damageMillionsDollarsTotal",
+   "type": "float64",
+   "description": "Damage in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group in millions of US dollars at the time of the event (multiply by 1,000,000; not adjusted for inflation; foreign currency converted with the exchange rate of the time)."
+  },
+  {
+   "name": "damageAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the damage in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group, coded 0-4 on NCEI's damage scale (1990 dollars, decoded in the next column). NCEI: LIMITED is synonymous with slight, minor and light; SEVERE with major, extensive and heavy; EXTREME with catastrophic."
+  },
+  {
+   "name": "damageAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`damageAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/damage. Null where `damageAmountOrderTotal` is null."
+  },
+  {
+   "name": "housesDestroyedTotal",
+   "type": "int32",
+   "description": "Number of houses destroyed in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group."
+  },
+  {
+   "name": "housesDestroyedAmountOrderTotal",
+   "type": "int32",
+   "description": "Description of the number of houses destroyed in total: the eruption with its tsunami and earthquake, NCEI's 'Total Effects' group, coded 0-4 on NCEI's houses scale."
+  },
+  {
+   "name": "housesDestroyedAmountOrderTotalLabel",
+   "type": "string",
+   "description": "`housesDestroyedAmountOrderTotal` decoded with NCEI's wording from the HazEL API descriptor effect/houses. Null where `housesDestroyedAmountOrderTotal` is null."
+  },
+  {
+   "name": "publish",
+   "type": "boolean",
+   "description": "NCEI editorial flag. NCEI does not document it, and it is false in every volcano record although the API serves them all."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Point at the published latitude and longitude, WKB, OGC:CRS84 (longitude, latitude in degrees). Null when NCEI gives no location or only one of the two coordinates."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Bounding box of the point (GeoParquet 1.1 covering), for bbox-filtered reads. Null with the geometry."
+  }
+ ],
+ "table:row_count": 903
+}
