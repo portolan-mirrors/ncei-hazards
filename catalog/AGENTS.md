@@ -128,8 +128,10 @@ LIMIT 10;
   NCEI adds that the same problems "also introduce uncertainties in the earthquake and
   tsunami databases for events prior to the late 1800s" ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G02151)).
   Do not read counts per century of earthquakes or tsunamis as how often they occur.
-  The volcano table lists significant events only; NCEI points to the Smithsonian
-  Global Volcanism Program for a complete list of eruptions.
+  The volcano table lists significant events only; for "a complete list of current and
+  past activity for all volcanoes on the planet active during the last 10,000 years",
+  NCEI points to the Smithsonian Global Volcanism Program
+  ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G10147)).
 - **Erroneous entries are kept.** Tsunami events with `eventValidity = -1` are entries
   NCEI marks as erroneous; filter `eventValidity > 0` for real tsunamis.
 
