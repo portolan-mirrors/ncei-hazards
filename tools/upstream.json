@@ -1,0 +1,78 @@
+{
+ "documents": {
+  "iso-G012153": {
+   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G012153/xml",
+   "content_length": 96568,
+   "sha256": "65fa01417722a79d7335893c0a532cf3678f418357494ad091a2e0a0565be755"
+  },
+  "iso-G02151": {
+   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G02151/xml",
+   "content_length": 132145,
+   "sha256": "8222fe22c50c6fdcd8ce9b2185b1bc0b73f05eeefae002c3cb071d07dc311a34"
+  },
+  "iso-G10147": {
+   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.hazards:G10147/xml",
+   "content_length": 89929,
+   "sha256": "af5bc3e0790321f0caaf7583c49063dfce14e1ffce19b3239a4c9d5f1bdaeea2"
+  },
+  "descriptor-earthquake/regions": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/earthquake/regions",
+   "sha256": "2a4a1cc825872d138d60984540125106af99a01c8411454355ffb270429b3551"
+  },
+  "descriptor-effect/damage": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/effect/damage",
+   "sha256": "c6b3fb05dd6eff1635748b67042d0ba72524b6889b5241a87b3cdc7543b68db5"
+  },
+  "descriptor-effect/houses": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/effect/houses",
+   "sha256": "27d1c3f0168d0de247cfed955d62eb5c368977404675c4ae0fda1a92519e8aaf"
+  },
+  "descriptor-effect/people": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/effect/people",
+   "sha256": "542064738b50e3ae3290d64dfb4ccf8cc39af5d0bc77a2327ef209bd88b8fc84"
+  },
+  "descriptor-tsunami/causes": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/tsunami/causes",
+   "sha256": "a21ed758f1cf2c2fb77590767b1c5d48b3eef675a18db47d9a10c4c8cce372f3"
+  },
+  "descriptor-tsunami/regions": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/tsunami/regions",
+   "sha256": "a19bf4729c11d2e73e1a70e683a424239f81c8bf57e9cca8bed2b82a37d8904b"
+  },
+  "descriptor-tsunami/runup/regions": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/tsunami/runup/regions",
+   "sha256": "f5d849d723ef43b9a693277254122cfe723d245c554672263d30dd195ce50768"
+  },
+  "descriptor-tsunami/validity": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/tsunami/validity",
+   "sha256": "512d0b25bd899d1f1a801a26487c82d71ce1e91ce3c8d6de511ee2d6d82b54b5"
+  },
+  "descriptor-volcano/agents": {
+   "url": "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/descriptors/volcano/agents",
+   "sha256": "b4c2846d133354e1da771760c97e55fae7f4b95544c748d30cf8b708d6f5b704"
+  }
+ },
+ "checked": "2026-12-25T03:35:57Z",
+ "databases": {
+  "earthquakes": {
+   "records_sha256": "fc20a3a0b5093480a345dc10ac01e4624494c7f53a40d3ad46800974c8b51664",
+   "rows": 6700,
+   "synced": "2026-12-25T03:35:57Z"
+  },
+  "tsunami-events": {
+   "records_sha256": "df070eb871c8aec40d2d238b4c8a421b212a6288b9c1563eb39f486d7adb175d",
+   "rows": 3146,
+   "synced": "2026-12-25T03:35:57Z"
+  },
+  "tsunami-runups": {
+   "records_sha256": "46ce120db85874396c34c2d8a40206ea4813d67bc3153764c3945b3892b0f7f2",
+   "rows": 35177,
+   "synced": "2026-12-25T03:35:57Z"
+  },
+  "volcanic-eruptions": {
+   "records_sha256": "82f655adadf017547aeae67d803ebcafc3d024cb7e25e61a36c466522a9f071b",
+   "rows": 903,
+   "synced": "2026-12-25T03:35:57Z"
+  }
+ }
+}

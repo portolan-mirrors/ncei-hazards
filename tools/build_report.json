@@ -1,0 +1,3099 @@
+{
+ "earthquakes": {
+  "rows": 6700,
+  "null_geometry": 63,
+  "half_coordinate_ids": [],
+  "records_sha256": "fc20a3a0b5093480a345dc10ac01e4624494c7f53a40d3ad46800974c8b51664",
+  "row_hash": "62208519122501335105341:6700",
+  "bbox": [
+   -179.984,
+   -62.877,
+   180.0,
+   73.122
+  ],
+  "first_year": -2150,
+  "last_date": "2026-12-13",
+  "columns": [
+   [
+    "id",
+    "INTEGER"
+   ],
+   [
+    "year",
+    "INTEGER"
+   ],
+   [
+    "month",
+    "INTEGER"
+   ],
+   [
+    "day",
+    "INTEGER"
+   ],
+   [
+    "hour",
+    "INTEGER"
+   ],
+   [
+    "minute",
+    "INTEGER"
+   ],
+   [
+    "second",
+    "DOUBLE"
+   ],
+   [
+    "tsunamiEventId",
+    "INTEGER"
+   ],
+   [
+    "volcanoEventId",
+    "INTEGER"
+   ],
+   [
+    "country",
+    "VARCHAR"
+   ],
+   [
+    "area",
+    "VARCHAR"
+   ],
+   [
+    "locationName",
+    "VARCHAR"
+   ],
+   [
+    "regionCode",
+    "INTEGER"
+   ],
+   [
+    "regionCodeLabel",
+    "VARCHAR"
+   ],
+   [
+    "eqDepth",
+    "INTEGER"
+   ],
+   [
+    "eqMagnitude",
+    "DOUBLE"
+   ],
+   [
+    "eqMagMw",
+    "DOUBLE"
+   ],
+   [
+    "eqMagMs",
+    "DOUBLE"
+   ],
+   [
+    "eqMagMb",
+    "DOUBLE"
+   ],
+   [
+    "eqMagMl",
+    "DOUBLE"
+   ],
+   [
+    "eqMagMfa",
+    "DOUBLE"
+   ],
+   [
+    "eqMagUnk",
+    "DOUBLE"
+   ],
+   [
+    "intensity",
+    "INTEGER"
+   ],
+   [
+    "deaths",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "missing",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "injuries",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "damageMillionsDollars",
+    "DOUBLE"
+   ],
+   [
+    "damageAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "damageAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDestroyed",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDamaged",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "deathsTotal",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "missingTotal",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "injuriesTotal",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "damageMillionsDollarsTotal",
+    "DOUBLE"
+   ],
+   [
+    "damageAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "damageAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDestroyedTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDamagedTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "publish",
+    "BOOLEAN"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('OGC:CRS84')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "profiles": {
+   "damageAmountOrderLabel": [
+    [
+     null,
+     1791
+    ],
+    [
+     "Moderate (~$1 to $5 million)",
+     1721
+    ],
+    [
+     "Severe (~>$5 to $24 million)",
+     1409
+    ],
+    [
+     "Limited (<$1 million)",
+     1184
+    ],
+    [
+     "Extreme (~$25 million or more)",
+     595
+    ]
+   ],
+   "damageAmountOrderTotalLabel": [
+    [
+     null,
+     2516
+    ],
+    [
+     "Moderate (~$1 to $5 million)",
+     1392
+    ],
+    [
+     "Limited (<$1 million)",
+     1144
+    ],
+    [
+     "Severe (~>$5 to $24 million)",
+     1063
+    ],
+    [
+     "Extreme (~$25 million or more)",
+     585
+    ]
+   ],
+   "deathsAmountOrderLabel": [
+    [
+     null,
+     3906
+    ],
+    [
+     "Few (~1 to 50 people)",
+     1485
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     647
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     389
+    ],
+    [
+     "Some (~51 to 100 people)",
+     272
+    ],
+    [
+     "None",
+     1
+    ]
+   ],
+   "deathsAmountOrderTotalLabel": [
+    [
+     null,
+     4116
+    ],
+    [
+     "Few (~1 to 50 people)",
+     1420
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     576
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     362
+    ],
+    [
+     "Some (~51 to 100 people)",
+     226
+    ]
+   ],
+   "housesDamagedAmountOrderLabel": [
+    [
+     null,
+     5440
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     397
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     352
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     276
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     235
+    ]
+   ],
+   "housesDamagedAmountOrderTotalLabel": [
+    [
+     null,
+     5531
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     353
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     327
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     264
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     225
+    ]
+   ],
+   "housesDestroyedAmountOrderLabel": [
+    [
+     null,
+     4642
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     814
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     499
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     424
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     320
+    ],
+    [
+     "None",
+     1
+    ]
+   ],
+   "housesDestroyedAmountOrderTotalLabel": [
+    [
+     null,
+     4557
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     844
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     523
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     436
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     340
+    ]
+   ],
+   "injuriesAmountOrderLabel": [
+    [
+     null,
+     4954
+    ],
+    [
+     "Few (~1 to 50 people)",
+     881
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     455
+    ],
+    [
+     "Some (~51 to 100 people)",
+     235
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     175
+    ]
+   ],
+   "injuriesAmountOrderTotalLabel": [
+    [
+     null,
+     4924
+    ],
+    [
+     "Few (~1 to 50 people)",
+     895
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     458
+    ],
+    [
+     "Some (~51 to 100 people)",
+     247
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     176
+    ]
+   ],
+   "missingAmountOrderLabel": [
+    [
+     null,
+     6671
+    ],
+    [
+     "Few (~1 to 50 people)",
+     17
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     8
+    ],
+    [
+     "Some (~51 to 100 people)",
+     3
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     1
+    ]
+   ],
+   "missingAmountOrderTotalLabel": [
+    [
+     null,
+     6665
+    ],
+    [
+     "Few (~1 to 50 people)",
+     21
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     10
+    ],
+    [
+     "Some (~51 to 100 people)",
+     2
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     2
+    ]
+   ],
+   "regionCodeLabel": [
+    [
+     "East Asia",
+     1096
+    ],
+    [
+     "Central and South Pacific",
+     894
+    ],
+    [
+     "Southern Europe",
+     892
+    ],
+    [
+     "Middle East",
+     848
+    ],
+    [
+     "South America",
+     688
+    ],
+    [
+     "North America and Hawaii",
+     523
+    ],
+    [
+     "S. and SE. Asia and Indian Ocean",
+     518
+    ],
+    [
+     "Central Asia and Caucasus",
+     332
+    ],
+    [
+     "Central America",
+     188
+    ],
+    [
+     "Caribbean",
+     151
+    ],
+    [
+     "Northern and Western Europe",
+     140
+    ],
+    [
+     "Kamchatka and Kuril Islands",
+     127
+    ],
+    [
+     "Northern Africa",
+     108
+    ],
+    [
+     "Central, Western and S. Africa",
+     91
+    ],
+    [
+     "Eastern Europe",
+     54
+    ],
+    [
+     "Atlantic Ocean",
+     42
+    ],
+    [
+     "Antarctica",
+     7
+    ],
+    [
+     "Bering Sea",
+     1
+    ]
+   ]
+  },
+  "step_stats": {
+   "eqMagnitude": [
+    4914,
+    1.6,
+    9.5
+   ],
+   "eqDepth": [
+    3644,
+    0,
+    675
+   ]
+  },
+  "tile_columns": [
+   "id",
+   "year",
+   "month",
+   "day",
+   "country",
+   "locationName",
+   "eqMagnitude",
+   "eqDepth",
+   "intensity",
+   "deathsTotal",
+   "deathsAmountOrderTotalLabel",
+   "damageAmountOrderTotalLabel",
+   "tsunamiEventId",
+   "volcanoEventId"
+  ],
+  "tile_maxzoom": 9,
+  "tile_base_zoom": null
+ },
+ "tsunami-events": {
+  "rows": 3146,
+  "null_geometry": 470,
+  "half_coordinate_ids": [
+   240
+  ],
+  "records_sha256": "df070eb871c8aec40d2d238b4c8a421b212a6288b9c1563eb39f486d7adb175d",
+  "row_hash": "29656196648086993029467:3146",
+  "bbox": [
+   -179.971,
+   -69.417,
+   179.984,
+   78.37
+  ],
+  "first_year": -2000,
+  "last_date": "2026-11-30",
+  "columns": [
+   [
+    "id",
+    "INTEGER"
+   ],
+   [
+    "year",
+    "INTEGER"
+   ],
+   [
+    "month",
+    "INTEGER"
+   ],
+   [
+    "day",
+    "INTEGER"
+   ],
+   [
+    "hour",
+    "INTEGER"
+   ],
+   [
+    "minute",
+    "INTEGER"
+   ],
+   [
+    "second",
+    "DOUBLE"
+   ],
+   [
+    "eventValidity",
+    "INTEGER"
+   ],
+   [
+    "eventValidityLabel",
+    "VARCHAR"
+   ],
+   [
+    "causeCode",
+    "INTEGER"
+   ],
+   [
+    "causeCodeLabel",
+    "VARCHAR"
+   ],
+   [
+    "earthquakeEventId",
+    "INTEGER"
+   ],
+   [
+    "volcanoEventId",
+    "INTEGER"
+   ],
+   [
+    "eqMagnitude",
+    "DOUBLE"
+   ],
+   [
+    "eqDepth",
+    "INTEGER"
+   ],
+   [
+    "country",
+    "VARCHAR"
+   ],
+   [
+    "area",
+    "VARCHAR"
+   ],
+   [
+    "locationName",
+    "VARCHAR"
+   ],
+   [
+    "regionCode",
+    "INTEGER"
+   ],
+   [
+    "regionCodeLabel",
+    "VARCHAR"
+   ],
+   [
+    "maxWaterHeight",
+    "DOUBLE"
+   ],
+   [
+    "numRunups",
+    "INTEGER"
+   ],
+   [
+    "numDeposits",
+    "INTEGER"
+   ],
+   [
+    "tsMtAbe",
+    "DOUBLE"
+   ],
+   [
+    "tsMtIi",
+    "DOUBLE"
+   ],
+   [
+    "tsIntensity",
+    "DOUBLE"
+   ],
+   [
+    "warningStatusId",
+    "INTEGER"
+   ],
+   [
+    "warningStatusIdLabel",
+    "VARCHAR"
+   ],
+   [
+    "oceanicTsunami",
+    "BOOLEAN"
+   ],
+   [
+    "deaths",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "missing",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "injuries",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "damageMillionsDollars",
+    "DOUBLE"
+   ],
+   [
+    "damageAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "damageAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDestroyed",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDamaged",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "deathsTotal",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "missingTotal",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "injuriesTotal",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "damageMillionsDollarsTotal",
+    "DOUBLE"
+   ],
+   [
+    "damageAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "damageAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDestroyedTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDamagedTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "publish",
+    "BOOLEAN"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('OGC:CRS84')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "profiles": {
+   "causeCodeLabel": [
+    [
+     "Earthquake",
+     2080
+    ],
+    [
+     "Unknown",
+     335
+    ],
+    [
+     "Meteorological",
+     188
+    ],
+    [
+     "Landslide",
+     157
+    ],
+    [
+     "Earthquake and Landslide",
+     142
+    ],
+    [
+     "Volcano",
+     138
+    ],
+    [
+     "Questionable Earthquake",
+     54
+    ],
+    [
+     "Volcano and Earthquake",
+     22
+    ],
+    [
+     "Volcano and Landslide",
+     20
+    ],
+    [
+     null,
+     4
+    ],
+    [
+     "Astronomical Tide",
+     2
+    ],
+    [
+     "Explosion",
+     2
+    ],
+    [
+     "Volcano, Earthquake and Landslide",
+     2
+    ]
+   ],
+   "damageAmountOrderLabel": [
+    [
+     null,
+     2414
+    ],
+    [
+     "Limited (<$1 million)",
+     406
+    ],
+    [
+     "Moderate (~$1 to $5 million)",
+     175
+    ],
+    [
+     "Severe (~>$5 to $24 million)",
+     101
+    ],
+    [
+     "Extreme (~$25 million or more)",
+     50
+    ]
+   ],
+   "damageAmountOrderTotalLabel": [
+    [
+     null,
+     1697
+    ],
+    [
+     "Limited (<$1 million)",
+     508
+    ],
+    [
+     "Moderate (~$1 to $5 million)",
+     396
+    ],
+    [
+     "Severe (~>$5 to $24 million)",
+     346
+    ],
+    [
+     "Extreme (~$25 million or more)",
+     199
+    ]
+   ],
+   "deathsAmountOrderLabel": [
+    [
+     null,
+     2742
+    ],
+    [
+     "Few (~1 to 50 people)",
+     204
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     105
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     61
+    ],
+    [
+     "Some (~51 to 100 people)",
+     34
+    ]
+   ],
+   "deathsAmountOrderTotalLabel": [
+    [
+     null,
+     2248
+    ],
+    [
+     "Few (~1 to 50 people)",
+     436
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     216
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     163
+    ],
+    [
+     "Some (~51 to 100 people)",
+     83
+    ]
+   ],
+   "eventValidityLabel": [
+    [
+     "Definite Tsunami",
+     1112
+    ],
+    [
+     "Questionable Tsunami",
+     630
+    ],
+    [
+     "Probable Tsunami",
+     594
+    ],
+    [
+     "Very Doubtful Tsunami",
+     559
+    ],
+    [
+     "Erroneous entry",
+     214
+    ],
+    [
+     "Event that only caused a seiche",
+     37
+    ]
+   ],
+   "housesDamagedAmountOrderLabel": [
+    [
+     null,
+     3072
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     45
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     12
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     10
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     7
+    ]
+   ],
+   "housesDamagedAmountOrderTotalLabel": [
+    [
+     null,
+     2824
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     95
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     92
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     79
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     56
+    ]
+   ],
+   "housesDestroyedAmountOrderLabel": [
+    [
+     null,
+     2846
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     116
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     90
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     53
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     41
+    ]
+   ],
+   "housesDestroyedAmountOrderTotalLabel": [
+    [
+     null,
+     2379
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     309
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     172
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     171
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     115
+    ]
+   ],
+   "injuriesAmountOrderLabel": [
+    [
+     null,
+     3046
+    ],
+    [
+     "Few (~1 to 50 people)",
+     58
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     19
+    ],
+    [
+     "Some (~51 to 100 people)",
+     14
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     9
+    ]
+   ],
+   "injuriesAmountOrderTotalLabel": [
+    [
+     null,
+     2735
+    ],
+    [
+     "Few (~1 to 50 people)",
+     172
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     124
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     63
+    ],
+    [
+     "Some (~51 to 100 people)",
+     52
+    ]
+   ],
+   "missingAmountOrderLabel": [
+    [
+     null,
+     3138
+    ],
+    [
+     "Few (~1 to 50 people)",
+     6
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     1
+    ],
+    [
+     "Some (~51 to 100 people)",
+     1
+    ]
+   ],
+   "missingAmountOrderTotalLabel": [
+    [
+     null,
+     3124
+    ],
+    [
+     "Few (~1 to 50 people)",
+     12
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     6
+    ],
+    [
+     "Some (~51 to 100 people)",
+     3
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     1
+    ]
+   ],
+   "regionCodeLabel": [
+    [
+     "Mediterranean Sea",
+     547
+    ],
+    [
+     "Japan",
+     386
+    ],
+    [
+     "West Coast of South America",
+     262
+    ],
+    [
+     "West Coast of North and Central America",
+     244
+    ],
+    [
+     "E. Australia, New Zealand, South Pacific Is.",
+     224
+    ],
+    [
+     "China, North and South Korea, Philippines, Taiwan",
+     213
+    ],
+    [
+     "New Caledonia, New Guinea, Solomon Is., Vanuatu",
+     209
+    ],
+    [
+     "Indian Ocean (including W. Australia and W. Indonesia)",
+     191
+    ],
+    [
+     "Northeast Atlantic Ocean",
+     176
+    ],
+    [
+     "Caribbean Sea",
+     136
+    ],
+    [
+     "E. Indonesia and Malaysia",
+     133
+    ],
+    [
+     "Kamchatka and Kuril Islands",
+     103
+    ],
+    [
+     "Alaska (including Aleutian Islands)",
+     93
+    ],
+    [
+     "East Coast of United States and Canada",
+     62
+    ],
+    [
+     "Hawaii, Johnston Atoll, Midway I",
+     47
+    ],
+    [
+     "Black Sea and Caspian Sea",
+     46
+    ],
+    [
+     "Southwest Atlantic Ocean",
+     31
+    ],
+    [
+     "West Coast of Africa",
+     15
+    ],
+    [
+     "Northwest Atlantic Ocean",
+     12
+    ],
+    [
+     "Red Sea and Persian Gulf",
+     7
+    ],
+    [
+     "Gulf of America/Mexico",
+     6
+    ],
+    [
+     "Central Africa",
+     1
+    ],
+    [
+     "Southeast Atlantic Ocean",
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ],
+   "warningStatusIdLabel": [
+    [
+     null,
+     3036
+    ],
+    [
+     "RTW - Regional Tsunami Warning issued by PTWC for areas having no TWS",
+     43
+    ],
+    [
+     "LTW - Local Tsunami Warning issued by regional or national TWC",
+     26
+    ],
+    [
+     "TIB - Tsunami Information or Attention Bulletin issued by any agency",
+     26
+    ],
+    [
+     "No warning issued",
+     7
+    ],
+    [
+     "PTW - Pacific-wide Tsunami Warning issued by PTWC",
+     7
+    ],
+    [
+     "Status unknown",
+     1
+    ]
+   ]
+  },
+  "step_stats": {
+   "maxWaterHeight": [
+    1466,
+    0.0,
+    524.6
+   ]
+  },
+  "tile_columns": [
+   "id",
+   "year",
+   "month",
+   "day",
+   "country",
+   "locationName",
+   "eventValidity",
+   "eventValidityLabel",
+   "causeCodeLabel",
+   "maxWaterHeight",
+   "numRunups",
+   "deathsTotal",
+   "deathsAmountOrderTotalLabel",
+   "earthquakeEventId",
+   "volcanoEventId"
+  ],
+  "tile_maxzoom": 9,
+  "tile_base_zoom": null
+ },
+ "tsunami-runups": {
+  "rows": 35177,
+  "null_geometry": 654,
+  "half_coordinate_ids": [
+   35748,
+   41185
+  ],
+  "records_sha256": "46ce120db85874396c34c2d8a40206ea4813d67bc3153764c3945b3892b0f7f2",
+  "row_hash": "325216193965335342523418:35177",
+  "bbox": [
+   -179.95,
+   -77.85,
+   179.93774,
+   72.85
+  ],
+  "first_year": -2000,
+  "last_date": "2026-11-30",
+  "columns": [
+   [
+    "id",
+    "INTEGER"
+   ],
+   [
+    "tsunamiEventId",
+    "INTEGER"
+   ],
+   [
+    "earthquakeEventId",
+    "INTEGER"
+   ],
+   [
+    "volcanoEventId",
+    "INTEGER"
+   ],
+   [
+    "year",
+    "INTEGER"
+   ],
+   [
+    "month",
+    "INTEGER"
+   ],
+   [
+    "day",
+    "INTEGER"
+   ],
+   [
+    "hour",
+    "INTEGER"
+   ],
+   [
+    "minute",
+    "INTEGER"
+   ],
+   [
+    "second",
+    "DOUBLE"
+   ],
+   [
+    "sourceEventValidity",
+    "INTEGER"
+   ],
+   [
+    "sourceEventValidityLabel",
+    "VARCHAR"
+   ],
+   [
+    "sourceCauseCode",
+    "INTEGER"
+   ],
+   [
+    "sourceCauseCodeLabel",
+    "VARCHAR"
+   ],
+   [
+    "sourceEqMagnitude",
+    "DOUBLE"
+   ],
+   [
+    "sourceOceanicTsunami",
+    "BOOLEAN"
+   ],
+   [
+    "doubtful",
+    "VARCHAR"
+   ],
+   [
+    "doubtfulLabel",
+    "VARCHAR"
+   ],
+   [
+    "country",
+    "VARCHAR"
+   ],
+   [
+    "area",
+    "VARCHAR"
+   ],
+   [
+    "locationName",
+    "VARCHAR"
+   ],
+   [
+    "regionCode",
+    "INTEGER"
+   ],
+   [
+    "regionCodeLabel",
+    "VARCHAR"
+   ],
+   [
+    "distFromSource",
+    "DOUBLE"
+   ],
+   [
+    "arrDay",
+    "INTEGER"
+   ],
+   [
+    "arrHour",
+    "INTEGER"
+   ],
+   [
+    "arrMin",
+    "INTEGER"
+   ],
+   [
+    "travHours",
+    "INTEGER"
+   ],
+   [
+    "travMins",
+    "INTEGER"
+   ],
+   [
+    "maxWaveArrDay",
+    "INTEGER"
+   ],
+   [
+    "maxWaveArrHour",
+    "INTEGER"
+   ],
+   [
+    "maxWaveArrMin",
+    "INTEGER"
+   ],
+   [
+    "runupHt",
+    "DOUBLE"
+   ],
+   [
+    "runupHoriz",
+    "DOUBLE"
+   ],
+   [
+    "typeMeasurementId",
+    "INTEGER"
+   ],
+   [
+    "typeMeasurementIdLabel",
+    "VARCHAR"
+   ],
+   [
+    "period",
+    "DOUBLE"
+   ],
+   [
+    "firstMotion",
+    "VARCHAR"
+   ],
+   [
+    "firstMotionLabel",
+    "VARCHAR"
+   ],
+   [
+    "maxTroughHt",
+    "DOUBLE"
+   ],
+   [
+    "maxTroughDay",
+    "INTEGER"
+   ],
+   [
+    "maxTroughHour",
+    "INTEGER"
+   ],
+   [
+    "maxTroughMin",
+    "INTEGER"
+   ],
+   [
+    "deaths",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "missing",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "injuries",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "damageMillionsDollars",
+    "DOUBLE"
+   ],
+   [
+    "damageAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "damageAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDestroyed",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDamaged",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "housesDamagedAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "publish",
+    "BOOLEAN"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('OGC:CRS84')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "profiles": {
+   "damageAmountOrderLabel": [
+    [
+     null,
+     32496
+    ],
+    [
+     "Limited (<$1 million)",
+     1938
+    ],
+    [
+     "Moderate (~$1 to $5 million)",
+     501
+    ],
+    [
+     "Severe (~>$5 to $24 million)",
+     191
+    ],
+    [
+     "Extreme (~$25 million or more)",
+     50
+    ],
+    [
+     "None",
+     1
+    ]
+   ],
+   "deathsAmountOrderLabel": [
+    [
+     null,
+     34137
+    ],
+    [
+     "Few (~1 to 50 people)",
+     623
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     249
+    ],
+    [
+     "Some (~51 to 100 people)",
+     105
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     63
+    ]
+   ],
+   "doubtfulLabel": [
+    [
+     "Runup entry was not doubtful",
+     33674
+    ],
+    [
+     "The waves likely were generated by atmospheric waves from a volcanic source",
+     786
+    ],
+    [
+     "The waves likely had a meteorologic source, and thus were not true tsunami waves",
+     423
+    ],
+    [
+     "Runup entry was doubtful",
+     294
+    ]
+   ],
+   "firstMotionLabel": [
+    [
+     null,
+     33018
+    ],
+    [
+     "Rise",
+     1554
+    ],
+    [
+     "Fall",
+     605
+    ]
+   ],
+   "housesDamagedAmountOrderLabel": [
+    [
+     null,
+     34676
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     308
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     94
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     80
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     19
+    ]
+   ],
+   "housesDestroyedAmountOrderLabel": [
+    [
+     null,
+     34260
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     522
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     191
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     166
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     38
+    ]
+   ],
+   "injuriesAmountOrderLabel": [
+    [
+     null,
+     35000
+    ],
+    [
+     "Few (~1 to 50 people)",
+     123
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     24
+    ],
+    [
+     "Some (~51 to 100 people)",
+     24
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     6
+    ]
+   ],
+   "missingAmountOrderLabel": [
+    [
+     null,
+     35122
+    ],
+    [
+     "Few (~1 to 50 people)",
+     40
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     6
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     5
+    ],
+    [
+     "Some (~51 to 100 people)",
+     4
+    ]
+   ],
+   "regionCodeLabel": [
+    [
+     "Japan",
+     12954
+    ],
+    [
+     "Indian Ocean (including W. Australia and W. Indonesia)",
+     3956
+    ],
+    [
+     "West Coast of South America",
+     3030
+    ],
+    [
+     "E. Australia, New Zealand, South Pacific Is.",
+     2598
+    ],
+    [
+     "West Coast of North and Central America",
+     2436
+    ],
+    [
+     "Hawaii, Johnston Atoll, Midway I",
+     2263
+    ],
+    [
+     "Mediterranean Sea",
+     1394
+    ],
+    [
+     "Kamchatka and Kuril Islands",
+     1275
+    ],
+    [
+     "Alaska (including Aleutian Islands)",
+     1252
+    ],
+    [
+     "New Caledonia, New Guinea, Solomon Is., Vanuatu",
+     1114
+    ],
+    [
+     "E. Indonesia and Malaysia",
+     720
+    ],
+    [
+     "China, North and South Korea, Philippines, Taiwan",
+     660
+    ],
+    [
+     "Caribbean Sea and Bermuda",
+     499
+    ],
+    [
+     "Northeast Atlantic Ocean",
+     461
+    ],
+    [
+     "East Coast of United States and Canada",
+     228
+    ],
+    [
+     "Southwest Atlantic Ocean",
+     113
+    ],
+    [
+     "Black Sea and Caspian Sea",
+     77
+    ],
+    [
+     "West Coast of Africa",
+     52
+    ],
+    [
+     "Red Sea and Persian Gulf",
+     34
+    ],
+    [
+     "Gulf of America/Mexico",
+     29
+    ],
+    [
+     "Northwest Atlantic Ocean",
+     26
+    ],
+    [
+     "Southeast Atlantic Ocean",
+     4
+    ],
+    [
+     "Central Africa",
+     1
+    ],
+    [
+     null,
+     1
+    ]
+   ],
+   "sourceCauseCodeLabel": [
+    [
+     "Earthquake",
+     28628
+    ],
+    [
+     "Earthquake and Landslide",
+     3069
+    ],
+    [
+     "Volcano",
+     1136
+    ],
+    [
+     "Landslide",
+     855
+    ],
+    [
+     "Volcano and Landslide",
+     585
+    ],
+    [
+     "Meteorological",
+     432
+    ],
+    [
+     "Unknown",
+     347
+    ],
+    [
+     "Volcano, Earthquake and Landslide",
+     44
+    ],
+    [
+     "Volcano and Earthquake",
+     38
+    ],
+    [
+     "Questionable Earthquake",
+     36
+    ],
+    [
+     "Explosion",
+     5
+    ],
+    [
+     "Astronomical Tide",
+     2
+    ]
+   ],
+   "sourceEventValidityLabel": [
+    [
+     "Definite Tsunami",
+     32616
+    ],
+    [
+     "Probable Tsunami",
+     1166
+    ],
+    [
+     "Questionable Tsunami",
+     752
+    ],
+    [
+     "Very Doubtful Tsunami",
+     447
+    ],
+    [
+     "Erroneous entry",
+     147
+    ],
+    [
+     "Event that only caused a seiche",
+     49
+    ]
+   ],
+   "typeMeasurementIdLabel": [
+    [
+     "Tide-gauge measurement",
+     9800
+    ],
+    [
+     "Runup Height, Post-tsunami survey measurement",
+     8979
+    ],
+    [
+     "Eyewitness measurement",
+     8596
+    ],
+    [
+     "Water height, Post-tsunami survey measurement",
+     5637
+    ],
+    [
+     "Flow Depth, Post-tsunami survey measurement",
+     1343
+    ],
+    [
+     "Deep ocean gauge",
+     362
+    ],
+    [
+     null,
+     183
+    ],
+    [
+     "Seiche",
+     167
+    ],
+    [
+     "Water height in harbor, Post-tsunami survey measurement",
+     54
+    ],
+    [
+     "Splash mark, Post-tsunami survey measurement",
+     39
+    ],
+    [
+     "Atmospheric Wave",
+     13
+    ],
+    [
+     "Undocumented code -1",
+     3
+    ],
+    [
+     "Undocumented code 0",
+     1
+    ]
+   ]
+  },
+  "step_stats": {
+   "runupHt": [
+    30153,
+    0.0,
+    524.26
+   ]
+  },
+  "tile_columns": [
+   "id",
+   "tsunamiEventId",
+   "year",
+   "country",
+   "locationName",
+   "runupHt",
+   "runupHoriz",
+   "distFromSource",
+   "typeMeasurementIdLabel",
+   "doubtfulLabel",
+   "deaths",
+   "deathsAmountOrderLabel"
+  ],
+  "tile_maxzoom": 9,
+  "tile_base_zoom": 3
+ },
+ "volcanic-eruptions": {
+  "rows": 903,
+  "null_geometry": 0,
+  "half_coordinate_ids": [],
+  "records_sha256": "82f655adadf017547aeae67d803ebcafc3d024cb7e25e61a36c466522a9f071b",
+  "row_hash": "8761159233599692642188:903",
+  "bbox": [
+   -178.475,
+   -62.957,
+   177.18,
+   65.715
+  ],
+  "first_year": -4360,
+  "last_date": "2026-05-07",
+  "columns": [
+   [
+    "id",
+    "INTEGER"
+   ],
+   [
+    "year",
+    "INTEGER"
+   ],
+   [
+    "month",
+    "INTEGER"
+   ],
+   [
+    "day",
+    "INTEGER"
+   ],
+   [
+    "tsunamiEventId",
+    "INTEGER"
+   ],
+   [
+    "earthquakeEventId",
+    "INTEGER"
+   ],
+   [
+    "volcanoLocationId",
+    "INTEGER"
+   ],
+   [
+    "volcanoLocationNewNum",
+    "INTEGER"
+   ],
+   [
+    "volcanoLocationNum",
+    "VARCHAR"
+   ],
+   [
+    "name",
+    "VARCHAR"
+   ],
+   [
+    "location",
+    "VARCHAR"
+   ],
+   [
+    "country",
+    "VARCHAR"
+   ],
+   [
+    "elevation",
+    "INTEGER"
+   ],
+   [
+    "morphology",
+    "VARCHAR"
+   ],
+   [
+    "status",
+    "VARCHAR"
+   ],
+   [
+    "timeErupt",
+    "VARCHAR"
+   ],
+   [
+    "timeEruptLabel",
+    "VARCHAR"
+   ],
+   [
+    "vei",
+    "INTEGER"
+   ],
+   [
+    "agent",
+    "VARCHAR"
+   ],
+   [
+    "agentLabel",
+    "VARCHAR"
+   ],
+   [
+    "significant",
+    "BOOLEAN"
+   ],
+   [
+    "eruption",
+    "BOOLEAN"
+   ],
+   [
+    "deaths",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "missing",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "injuries",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "damageMillionsDollars",
+    "DOUBLE"
+   ],
+   [
+    "damageAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "damageAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDestroyed",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrder",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderLabel",
+    "VARCHAR"
+   ],
+   [
+    "deathsTotal",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "deathsAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "missingTotal",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "missingAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "injuriesTotal",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "injuriesAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "damageMillionsDollarsTotal",
+    "DOUBLE"
+   ],
+   [
+    "damageAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "damageAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "housesDestroyedTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderTotal",
+    "INTEGER"
+   ],
+   [
+    "housesDestroyedAmountOrderTotalLabel",
+    "VARCHAR"
+   ],
+   [
+    "publish",
+    "BOOLEAN"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('OGC:CRS84')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "profiles": {
+   "agentLabel": [
+    [
+     null,
+     355
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     115
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts",
+     65
+    ],
+    [
+     "Mudflows/Lahars",
+     58
+    ],
+    [
+     "Gas (emission from eruptive craters as well as fumarolic/solfataric activity)",
+     42
+    ],
+    [
+     "Secondary (post-eruption) mudflows",
+     35
+    ],
+    [
+     "Waves or tsunami",
+     35
+    ],
+    [
+     "Lava flows",
+     28
+    ],
+    [
+     "Indirect deaths (disease, starvation, exposure, desolation)",
+     18
+    ],
+    [
+     "Avalanche (Debris and landslides)",
+     16
+    ],
+    [
+     "Seismic, or volcanic earthquake (tectonic earthquake deaths excluded)",
+     11
+    ],
+    [
+     "Floods (& Jokulhlaups)",
+     8
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     8
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Pyroclastic flows, surges, & direct blasts",
+     7
+    ],
+    [
+     "Seismic, or volcanic earthquake (tectonic earthquake deaths excluded); Waves or tsunami",
+     6
+    ],
+    [
+     "Mudflows/Lahars; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     5
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Mudflows/Lahars",
+     5
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Waves or tsunami",
+     5
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Lava flows",
+     4
+    ],
+    [
+     "Lava flows; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     3
+    ],
+    [
+     "Waves or tsunami; Seismic, or volcanic earthquake (tectonic earthquake deaths excluded)",
+     3
+    ],
+    [
+     "Electrical (lightning)",
+     2
+    ],
+    [
+     "Gas (emission from eruptive craters as well as fumarolic/solfataric activity); Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     2
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Indirect deaths (disease, starvation, exposure, desolation)",
+     2
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Mudflows/Lahars",
+     2
+    ],
+    [
+     "Seismic, or volcanic earthquake (tectonic earthquake deaths excluded); Lava flows",
+     2
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Gas (emission from eruptive craters as well as fumarolic/solfataric activity)",
+     2
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Mudflows/Lahars",
+     2
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Secondary (post-eruption) mudflows",
+     2
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Waves or tsunami",
+     2
+    ],
+    [
+     "Waves or tsunami; Avalanche (Debris and landslides)",
+     2
+    ],
+    [
+     "Waves or tsunami; Mudflows/Lahars",
+     2
+    ],
+    [
+     "Waves or tsunami; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     2
+    ],
+    [
+     "Avalanche (Debris and landslides); Floods (& Jokulhlaups)",
+     1
+    ],
+    [
+     "Avalanche (Debris and landslides); Pyroclastic flows, surges, & direct blasts",
+     1
+    ],
+    [
+     "Avalanche (Debris and landslides); Pyroclastic flows, surges, & direct blasts; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     1
+    ],
+    [
+     "Avalanche (Debris and landslides); Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Waves or tsunami",
+     1
+    ],
+    [
+     "Avalanche (Debris and landslides); Waves or tsunami",
+     1
+    ],
+    [
+     "Electrical (lightning); Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Floods (& Jokulhlaups); Pyroclastic flows, surges, & direct blasts; Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Gas (emission from eruptive craters as well as fumarolic/solfataric activity); Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Gas (emission from eruptive craters as well as fumarolic/solfataric activity); Waves or tsunami; Seismic, or volcanic earthquake (tectonic earthquake deaths excluded)",
+     1
+    ],
+    [
+     "Gas (emission from eruptive craters as well as fumarolic/solfataric activity); Waves or tsunami; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     1
+    ],
+    [
+     "Indirect deaths (disease, starvation, exposure, desolation); Mudflows/Lahars",
+     1
+    ],
+    [
+     "Indirect deaths (disease, starvation, exposure, desolation); Seismic, or volcanic earthquake (tectonic earthquake deaths excluded); Avalanche (Debris and landslides); Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     1
+    ],
+    [
+     "Indirect deaths (disease, starvation, exposure, desolation); Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     1
+    ],
+    [
+     "Lava flows; Gas (emission from eruptive craters as well as fumarolic/solfataric activity)",
+     1
+    ],
+    [
+     "Lava flows; Indirect deaths (disease, starvation, exposure, desolation); Seismic, or volcanic earthquake (tectonic earthquake deaths excluded)",
+     1
+    ],
+    [
+     "Mudflows/Lahars; Gas (emission from eruptive craters as well as fumarolic/solfataric activity); Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     1
+    ],
+    [
+     "Mudflows/Lahars; Lava flows; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Gas (emission from eruptive craters as well as fumarolic/solfataric activity)",
+     1
+    ],
+    [
+     "Mudflows/Lahars; Pyroclastic flows, surges, & direct blasts",
+     1
+    ],
+    [
+     "Mudflows/Lahars; Secondary (post-eruption) mudflows; Pyroclastic flows, surges, & direct blasts",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Electrical (lightning); Mudflows/Lahars",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Lava flows",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Mudflows/Lahars; Electrical (lightning)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Mudflows/Lahars; Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Mudflows/Lahars; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Secondary (post-eruption) mudflows",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Secondary (post-eruption) mudflows; Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Gas (emission from eruptive craters as well as fumarolic/solfataric activity)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Mudflows/Lahars; Avalanche (Debris and landslides)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Mudflows/Lahars; Seismic, or volcanic earthquake (tectonic earthquake deaths excluded)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Waves or tsunami",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Waves or tsunami; Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Waves or tsunami; Avalanche (Debris and landslides); Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Pyroclastic flows, surges, & direct blasts; Waves or tsunami; Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.)",
+     1
+    ],
+    [
+     "Seismic, or volcanic earthquake (tectonic earthquake deaths excluded); Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Gas (emission from eruptive craters as well as fumarolic/solfataric activity)",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Avalanche (Debris and landslides)",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Floods (& Jokulhlaups)",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Gas (emission from eruptive craters as well as fumarolic/solfataric activity); Mudflows/Lahars",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Lava flows; Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Pyroclastic flows, surges, & direct blasts; Lava flows",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Pyroclastic flows, surges, & direct blasts; Waves or tsunami; Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Waves or tsunami; Electrical (lightning)",
+     1
+    ],
+    [
+     "Tephra (ash, bombs, lapilli, steam blasts. Killing either by ballistic impact, or with finer-grained ash, by suffocation, collapse of ash-covered roofs, etc.); Waves or tsunami; Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ],
+    [
+     "Undocumented code ?",
+     1
+    ],
+    [
+     "Waves or tsunami; Gas (emission from eruptive craters as well as fumarolic/solfataric activity)",
+     1
+    ],
+    [
+     "Waves or tsunami; Pyroclastic flows, surges, & direct blasts",
+     1
+    ],
+    [
+     "Waves or tsunami; Pyroclastic flows, surges, & direct blasts; Indirect deaths (disease, starvation, exposure, desolation)",
+     1
+    ]
+   ],
+   "damageAmountOrderLabel": [
+    [
+     null,
+     653
+    ],
+    [
+     "Limited (<$1 million)",
+     151
+    ],
+    [
+     "Moderate (~$1 to $5 million)",
+     44
+    ],
+    [
+     "Severe (~>$5 to $24 million)",
+     43
+    ],
+    [
+     "Extreme (~$25 million or more)",
+     12
+    ]
+   ],
+   "damageAmountOrderTotalLabel": [
+    [
+     null,
+     630
+    ],
+    [
+     "Limited (<$1 million)",
+     144
+    ],
+    [
+     "Moderate (~$1 to $5 million)",
+     58
+    ],
+    [
+     "Severe (~>$5 to $24 million)",
+     53
+    ],
+    [
+     "Extreme (~$25 million or more)",
+     18
+    ]
+   ],
+   "deathsAmountOrderLabel": [
+    [
+     "Few (~1 to 50 people)",
+     414
+    ],
+    [
+     null,
+     323
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     82
+    ],
+    [
+     "Some (~51 to 100 people)",
+     43
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     39
+    ],
+    [
+     "None",
+     2
+    ]
+   ],
+   "deathsAmountOrderTotalLabel": [
+    [
+     "Few (~1 to 50 people)",
+     420
+    ],
+    [
+     null,
+     295
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     94
+    ],
+    [
+     "Some (~51 to 100 people)",
+     46
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     46
+    ],
+    [
+     "None",
+     2
+    ]
+   ],
+   "housesDestroyedAmountOrderLabel": [
+    [
+     null,
+     773
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     50
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     42
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     22
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     16
+    ]
+   ],
+   "housesDestroyedAmountOrderTotalLabel": [
+    [
+     null,
+     744
+    ],
+    [
+     "Few (~1 to 50 houses)",
+     57
+    ],
+    [
+     "Many (~101 to 1000 houses)",
+     55
+    ],
+    [
+     "Some (~51 to 100 houses)",
+     27
+    ],
+    [
+     "Very Many (~1001 or more houses)",
+     20
+    ]
+   ],
+   "injuriesAmountOrderLabel": [
+    [
+     null,
+     772
+    ],
+    [
+     "Few (~1 to 50 people)",
+     99
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     16
+    ],
+    [
+     "Some (~51 to 100 people)",
+     13
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     3
+    ]
+   ],
+   "injuriesAmountOrderTotalLabel": [
+    [
+     null,
+     763
+    ],
+    [
+     "Few (~1 to 50 people)",
+     100
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     20
+    ],
+    [
+     "Some (~51 to 100 people)",
+     16
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     4
+    ]
+   ],
+   "missingAmountOrderLabel": [
+    [
+     null,
+     889
+    ],
+    [
+     "Few (~1 to 50 people)",
+     7
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     3
+    ],
+    [
+     "Some (~51 to 100 people)",
+     2
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     2
+    ]
+   ],
+   "missingAmountOrderTotalLabel": [
+    [
+     null,
+     888
+    ],
+    [
+     "Few (~1 to 50 people)",
+     8
+    ],
+    [
+     "Many (~101 to 1000 people)",
+     3
+    ],
+    [
+     "Some (~51 to 100 people)",
+     2
+    ],
+    [
+     "Very Many (~1001 or more people)",
+     2
+    ]
+   ],
+   "morphology": [
+    [
+     "Stratovolcano",
+     575
+    ],
+    [
+     "Complex volcano",
+     96
+    ],
+    [
+     "Shield volcano",
+     70
+    ],
+    [
+     "Caldera",
+     69
+    ],
+    [
+     "Submarine volcano",
+     25
+    ],
+    [
+     "Subglacial volcano",
+     15
+    ],
+    [
+     "Pyroclastic shield",
+     13
+    ],
+    [
+     "Lava dome",
+     9
+    ],
+    [
+     "Fissure vent",
+     4
+    ],
+    [
+     "Tuff cone",
+     4
+    ],
+    [
+     "Volcanic complex",
+     4
+    ],
+    [
+     "Pyroclastic cone",
+     3
+    ],
+    [
+     "Volcanic field",
+     3
+    ],
+    [
+     "Cinder cone",
+     2
+    ],
+    [
+     "Compound volcano",
+     2
+    ],
+    [
+     "Crater rows",
+     2
+    ],
+    [
+     "Lava cone",
+     2
+    ],
+    [
+     "Maar",
+     2
+    ],
+    [
+     "Mud volcano",
+     1
+    ],
+    [
+     "Pumice cone",
+     1
+    ],
+    [
+     "Submarine volcanoes",
+     1
+    ]
+   ],
+   "timeEruptLabel": [
+    [
+     "Last known eruption 1964 or later",
+     646
+    ],
+    [
+     "Last known eruption 1900-1963",
+     136
+    ],
+    [
+     "Last known eruption 1800-1899",
+     35
+    ],
+    [
+     "Undated, but probable Holocene eruption",
+     26
+    ],
+    [
+     "Last known eruption 1500-1699",
+     19
+    ],
+    [
+     "Last known eruption A.D. 1-1499",
+     18
+    ],
+    [
+     "Last known eruption 1700-1799",
+     10
+    ],
+    [
+     "Last known eruption B.C. (Holocene)",
+     9
+    ],
+    [
+     "Unknown",
+     4
+    ]
+   ],
+   "vei": [
+    [
+     2,
+     246
+    ],
+    [
+     3,
+     237
+    ],
+    [
+     null,
+     157
+    ],
+    [
+     4,
+     123
+    ],
+    [
+     1,
+     55
+    ],
+    [
+     6,
+     37
+    ],
+    [
+     5,
+     29
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     7,
+     4
+    ]
+   ]
+  },
+  "step_stats": {},
+  "tile_columns": [
+   "id",
+   "year",
+   "month",
+   "day",
+   "name",
+   "country",
+   "morphology",
+   "vei",
+   "eruption",
+   "deathsTotal",
+   "deathsAmountOrderTotalLabel",
+   "agentLabel",
+   "tsunamiEventId",
+   "earthquakeEventId"
+  ],
+  "tile_maxzoom": 9,
+  "tile_base_zoom": null
+ }
+}
