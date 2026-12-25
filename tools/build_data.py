@@ -207,8 +207,8 @@ def build_one(con, db: dict, raw: Path, out_dir: Path, tiles: bool = True) -> di
         ) TO {lit(final)} (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 16384,
                         GEOPARQUET_VERSION 'NONE', KV_METADATA {{geo: {lit(json.dumps(geo))}}})""")
     if tiles:
-        subprocess.run(["gpio", "check", "all", str(final)], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        res = subprocess.run(["gpio", "check", "all", str(final)], capture_output=True, text=True)
+        check(res.returncode == 0, f"{cid}: gpio check failed:\n{res.stdout}{res.stderr}")
 
     t = f"read_parquet({lit(final)})"
     null_geom = con.execute(f"SELECT count(*) FROM {t} WHERE geometry IS NULL").fetchone()[0]

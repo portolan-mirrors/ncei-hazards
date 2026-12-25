@@ -21,6 +21,9 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import datetime as dt
+import email.utils
+import http.client
 import json
 import random
 import sys
@@ -40,6 +43,23 @@ class FetchError(RuntimeError):
     pass
 
 
+def retry_after(value: str | None, default: float) -> float:
+    """Seconds to wait from a Retry-After header: delay-seconds or an HTTP-date."""
+    if not value:
+        return default
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        pass
+    try:
+        when = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return default
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.timezone.utc)
+    return max(0.0, (when - dt.datetime.now(dt.timezone.utc)).total_seconds())
+
+
 def get_json(url: str, tries: int = 6, pause: float = 0.25) -> dict:
     """GET a JSON document with backoff. Raises FetchError after `tries`."""
     delay = 2.0
@@ -55,8 +75,10 @@ def get_json(url: str, tries: int = 6, pause: float = 0.25) -> dict:
             retryable = exc.code == 429 or exc.code >= 500
             if not retryable or attempt == tries:
                 raise FetchError(f"{url}: HTTP {exc.code}") from exc
-            wait = float(exc.headers.get("Retry-After") or delay)
-        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as exc:
+            wait = retry_after(exc.headers.get("Retry-After"), delay)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError,
+                http.client.HTTPException) as exc:
+            # HTTPException covers a body cut short (IncompleteRead).
             if attempt == tries:
                 raise FetchError(f"{url}: {exc}") from exc
             wait = delay
