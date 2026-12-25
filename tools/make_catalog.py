@@ -156,8 +156,10 @@ USES = {
     "volcanic-eruptions": ("NCEI: \"These data are necessary for volcanic hazard assessments "
                            "and mitigation efforts\" ([ISO record](" +
                            hazel.LANDING.format("G10147") + ")). Not suited to eruption "
-                           "frequency: only significant events are listed, and NCEI points to "
-                           "the Smithsonian Global Volcanism Program for all eruptions."),
+                           "frequency: only significant events are listed, and for \"a complete "
+                           "list of current and past activity for all volcanoes on the planet "
+                           "active during the last 10,000 years\" NCEI points to the Smithsonian "
+                           "Global Volcanism Program (same record)."),
 }
 # What each database counts, for the README; NCEI's selection criteria differ.
 SCOPE = {
@@ -573,7 +575,7 @@ Record counts are `table:row_count` in each collection.json, regenerated at ever
 
 ## How the files are built
 
-`tools/fetch.py` pages each database from the [HazEL API]({hazel.API}) (200 records a page, two requests at a time, retries with backoff), and a fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (a record with no or half a coordinate keeps a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column, plus PMTiles from tippecanoe. Values are otherwise unchanged.
+`tools/fetch.py` pages each database from the API behind [HazEL]({hazel.HAZEL}) (`{hazel.API}`, 200 records a page, two requests at a time, retries with backoff), and a fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (a record with no or half a coordinate keeps a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column, plus PMTiles from tippecanoe. Values are otherwise unchanged.
 
 ## How this mirror stays current
 

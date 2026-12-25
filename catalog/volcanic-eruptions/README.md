@@ -63,7 +63,7 @@ Grey points have no value in the styled column, or a value outside the listed cl
 
 ## Uses
 
-NCEI: "These data are necessary for volcanic hazard assessments and mitigation efforts" ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G10147)). Not suited to eruption frequency: only significant events are listed, and NCEI points to the Smithsonian Global Volcanism Program for all eruptions.
+NCEI: "These data are necessary for volcanic hazard assessments and mitigation efforts" ([ISO record](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.hazards:G10147)). Not suited to eruption frequency: only significant events are listed, and for "a complete list of current and past activity for all volcanoes on the planet active during the last 10,000 years" NCEI points to the Smithsonian Global Volcanism Program (same record).
 
 ## License and citation
 

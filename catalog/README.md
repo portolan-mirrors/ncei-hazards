@@ -21,7 +21,7 @@ US Government work, unrestricted access (NOAA NCEI). NCEI's ISO metadata for eac
 
 ## How the files are built
 
-`tools/fetch.py` pages each database from the [HazEL API](https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1) (200 records a page, two requests at a time, retries with backoff), and a fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (a record with no or half a coordinate keeps a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column, plus PMTiles from tippecanoe. Values are otherwise unchanged.
+`tools/fetch.py` pages each database from the API behind [HazEL](https://www.ngdc.noaa.gov/hazel/) (`https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1`, 200 records a page, two requests at a time, retries with backoff), and a fetch is accepted only when the record count equals the API's `totalItems` and every id is unique. `tools/build_data.py` loads the records with a fixed schema, decodes every coded column into a `<column>Label` column, turns latitude and longitude into a point geometry (a record with no or half a coordinate keeps a null geometry), and writes Hilbert-ordered GeoParquet 1.1 with a bbox column, plus PMTiles from tippecanoe. Values are otherwise unchanged.
 
 ## How this mirror stays current
 
